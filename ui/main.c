@@ -2225,7 +2225,7 @@ int app_main(void)
 		return 0;
 	}
 	if (is_acc)
-		menu_id = menu_register(ap_id, "  EContact");
+		menu_id = menu_register(ap_id, "  E-Contacts");
 	if (is_acc && acc_small_machine()) {
 		small_machine();	/* (never returns: an accessory never ends) */
 		return 0;

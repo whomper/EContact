@@ -10,7 +10,7 @@
  * accessory nothing at boot, its Desk entry (cpu_acc_name) showing it
  * when chosen. A line 30 characters at most.
  */
-const char cpu_acc_name[] = "  EContact";
+const char cpu_acc_name[] = "  E-Contacts";
 
 #ifdef __mcoldfire__
 /* the FireBee package on an ST, a TT or a Falcon (no _CF_ cookie) */

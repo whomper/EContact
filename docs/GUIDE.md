@@ -7,9 +7,10 @@ alone, with EMail and ECal finding the people in it.
 ## Installing
 
 EContact is a desk accessory: TOS loads it at boot from the root of the
-boot drive, and it waits in the Desk menu as **EContact** until you
-choose it. It needs TOS 1.04 or later (EmuTOS, MagiC and MiNT too), 1 MB
-of memory or more, and STinG or MiNTnet for the network.
+boot drive, and it waits in the Desk menu as **E-Contacts** until you
+choose it. It needs TOS 1.04 or later (EmuTOS, MagiC and MiNT too), 2 MB
+of memory or more (ECONTACT.PRG runs on 1 MB), and STinG or MiNTnet for
+the network.
 
 **With STinG, set the Delay in STING.CPX to suit the machine:** 10 on a
 Falcon or TT, 25 to 50 on an ST, as STinG's manual says. STinG looks at

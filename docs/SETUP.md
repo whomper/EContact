@@ -67,7 +67,7 @@ and black and white): `make icons` makes the files from AERA-Atari's drawing,
    - To check: `sudo aera-gateway status` (`gateway/aera-gateway status` in the folder).
    - In EContact: **Settings > Connection**, **Gateway:** its address (`PI_IP`),
      **Port:** 8180.
-4. Reboot, choose **EContact** in the Desk menu, and add your iCloud account with an
+4. Reboot, choose **E-Contacts** in the Desk menu, and add your iCloud account with an
    app-specific password, not your Apple ID's own password (see [App passwords](#app-passwords-icloud-fastmail)).
 5. Press **Help** in EContact for the guide (with EHypView or ST-Guide installed as an accessory);
    the [user guide](GUIDE.md) describes the rest.

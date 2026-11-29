@@ -38,7 +38,7 @@ ST, STE, TT or Falcon, or `econtact-x.y-firebee.zip` for a FireBee. Both hold th
    from the desktop instead).
 2. Put the other files in a folder of your choice; the first time it opens, EContact asks where it is.
 3. On an ST or STE, set up the AERA Gateway (below).
-4. Reboot, choose **EContact** in the Desk menu and add your account, with an
+4. Reboot, choose **E-Contacts** in the Desk menu and add your account, with an
    [app password](docs/GUIDE.md#app-passwords-icloud-fastmail) for iCloud or Fastmail.
 
 **Needs:** TOS 1.04 to 4.x, EmuTOS, MagiC or MiNT; ST high or medium, TT or Falcon resolution; 1 MB of

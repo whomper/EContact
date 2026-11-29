@@ -5,7 +5,7 @@
 ECONTACT.ACC on ST-1 (1 MB, TOS 1.04) takes no heap and reads nothing; its
 Desk entry gives common's acc_small_alert, and nothing else.
 
-1. alert: nothing at boot, the desktop up; "  EContact" in the Desk menu
+1. alert: nothing at boot, the desktop up; "  E-Contacts" in the Desk menu
    gives the alert; OK gives the desktop back, its Desk menu opening; no
    CRASH.LOG, no ECONTACT.INF or folder written.
 2. memory: build/memprobe.prg's free memory (every free block, "total")
@@ -63,7 +63,7 @@ def alert_case(work, acc):
         r.click(30, 8)                   # Desk
         time.sleep(2)
         r.shot("1-desk-menu")
-        r.click(60, ACC_Y)               # "  EContact"
+        r.click(60, ACC_Y)               # "  E-Contacts"
         time.sleep(4)
         check("alert: the Desk entry gives the alert", alert_box(gray(r.shot("2-alert"))))
         r.key(K["RETURN"])               # OK
