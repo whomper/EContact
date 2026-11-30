@@ -201,9 +201,12 @@ def main():
             r.click(PHOTOS[0], PHOTOS_ST if st else PHOTOS[1])
             # a 1 MB machine: the accessory's memory is the contacts', it
             # says so at once (decided 19 Oct 2026)
-            if not small:
-                time.sleep(PROGRESS_AT)
-                r.shot("2-progress")
+            bars = []
+            for k in range(PROGRESS_SHOTS if not small else 0):
+                time.sleep(3)
+                bars.append(progress_bar(r.shot("2-progress-%d" % k)))
+                if bars[-1] and 0 < bars[-1][0] < bars[-1][1]:
+                    break
             photod = wait_for(DECLINED, 1, 120) if small else wait_for("files opened", 2, 1500)
             time.sleep(3)
             r.shot("3-photos")
@@ -235,6 +238,10 @@ def main():
         check("Sync contact photos within its budget (%s of %d opens, %d photos)" % (opened[1], budget[1], made),
               int(opened[1]) <= budget[1])
     check("refreshed with the window open", synced)
+    part = [b for b in bars if b and 0 < b[0] < b[1]]
+    if not small and not st:
+        check("the progress box's bar part filled, the rest white (%s)" % (part[:1] or bars[-1:]),
+              part and part[0][2])
     if small:
         check("Sync contact photos declined with under 1.5 MB free at boot", photod and len(opened) == 1)
     else:
@@ -259,7 +266,41 @@ def main():
     sys.exit(1 if fails else 0)
 
 
-PROGRESS_AT = 8      # seconds into Sync contact photos: its progress box part filled
+PROGRESS_SHOTS = 12  # a shot each 3 s into Sync contact photos until its bar is part filled
+
+
+def progress_bar(path):
+    """the progress box's bar in a shot: (filled, width, the rest white), or None. Found down the column
+    x 490 (the bar's right end, filled last): a black line, 6 to 20 rows not black, a black line; its
+    ends along the top line. Filled is the run of the left pixel's colour from the left; the rest must
+    be white (common's progbar_fill restores its fill state, abd43e5: the empty part was drawn in the
+    bar's colour on a VDI path)"""
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    px, (w, h) = im.load(), im.size
+    black = lambda p: sum(p) < 60     # noqa: E731
+    x = 490
+    for y in range(150, h - 30):
+        if black(px[x, y]) and not black(px[x, y + 1]):
+            n = 1
+            while y + n < h and not black(px[x, y + n]):
+                n += 1
+            if 6 <= n <= 20:
+                x0 = x1 = x
+                while x0 > 0 and black(px[x0 - 1, y]):
+                    x0 -= 1
+                while x1 < w - 1 and black(px[x1 + 1, y]):
+                    x1 += 1
+                if x1 - x0 < 200:
+                    continue
+                row = [px[i, y + n // 2] for i in range(x0 + 1, x1)]
+                white = lambda p: min(p) >= 240     # noqa: E731 (248 in 65536 colours)
+                filled = 0
+                if not white(row[0]):
+                    while filled < len(row) and row[filled] == row[0]:
+                        filled += 1
+                return filled, len(row), all(white(p) for p in row[filled:])
+    return None
 
 # where the toolbar's menu button is, and its Sync contact photos line
 MENU = (579, 73)  # the toolbar's menu button (16 pixels left of 1.77's: the badge's room)
