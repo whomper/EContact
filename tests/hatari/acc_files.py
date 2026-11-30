@@ -201,6 +201,9 @@ def main():
             r.click(PHOTOS[0], PHOTOS_ST if st else PHOTOS[1])
             # a 1 MB machine: the accessory's memory is the contacts', it
             # says so at once (decided 19 Oct 2026)
+            if not small:
+                time.sleep(PROGRESS_AT)
+                r.shot("2-progress")
             photod = wait_for(DECLINED, 1, 120) if small else wait_for("files opened", 2, 1500)
             time.sleep(3)
             r.shot("3-photos")
@@ -256,9 +259,11 @@ def main():
     sys.exit(1 if fails else 0)
 
 
+PROGRESS_AT = 8      # seconds into Sync contact photos: its progress box part filled
+
 # where the toolbar's menu button is, and its Sync contact photos line
 MENU = (579, 73)  # the toolbar's menu button (16 pixels left of 1.77's: the badge's room)
-PHOTOS = (520, 197)  # About first, then New, Import, Export, Sync contact photos (2.0; was 219: Groups' separator)
+PHOTOS = (520, 219)  # About first; New contact, New group; Import, Export, Sync contact photos (2.18)
 PHOTOS_ST = 175			# on an ST's 400 lines: compact rows, separators 4 pixels (2.0)
 DECLINED = "Sync contact photos: not in the accessory, "
 
