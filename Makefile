@@ -128,16 +128,19 @@ $(BIN)/econtact.prg: $(BIN)/econtact.acc
 # the photos' own pens in card.c, draw.c, win.c and main.c). 2.18: against 2.17
 # (common's acc_core in libc.c, accmem.c, aboutbox.c, av.c, bigbuf.c, offdraw.c,
 # crash.c and gem.c; dialog.c with DLG_CLICK; main.c, card.c, draw.c, win.c,
-# plat_tos.c): all 1,401 symbols at 2.17's places modulo 256.
+# plat_tos.c): all 1,401 symbols at 2.17's places modulo 256. 2.19: against
+# 2.18 (common's libc.c, accmem.c, aboutbox.c, alert.c, dialog.c, gem.c,
+# progbar.c; main.c and cpualert.c's Desk entry): all 1,778 at 2.18's.
 # name:code[:bss[:ro[:data[:strings]]]] bytes, worked out with
 # common/tools/profpad.py --ship (the last release's ELF) over this link's objects:
 # change them when one of these objects' code or BSS changes, measured
 # with speed.py
 
 , := ,
-LPAD    := nf:18:0:122 crash:252 ovl:90 http:104:100:196 photo:12:246 libc:216:244:252:252 plat_tos:244 gem:212 \
+LPAD    := nf:18:0:122 crash:252 ovl:90 http:104:100:196 photo:12:246 libc:156:244:252:252 plat_tos:244 gem:212 \
            main:62 draw:114:254 popup:54:240 dsp_ovl:0:0:248 sidebar:0:0:0:252 card:128:236 accmem:96:252 av:182 \
-           aboutbox:30 dd:0:240 offdraw:250:248 click:0:0:246 pic:28 png:0:0:16:228:24
+           aboutbox:204:0:0:4 dd:0:240 offdraw:250:248 click:0:0:246 pic:28 progbar:148 cpucheck:0:0:254 \
+           png:0:0:16:228:22
 ifeq ($(PADS),no)
 LPAD    :=
 endif
