@@ -110,6 +110,10 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
      `ST:med`, `ST:low`, `STE` and `ST-1` when drawing on a 68000, memory or the start changes; `Falcon:65536`,
      `TT:ttlow` and TT with NVDI when drawing, colours or the palette change; the 68060 and ext2 when 68030 code,
      the overlays, file names or file access change. Where in doubt, the row runs;
+     How deep (decided 30 Nov 2026; AERA-Atari 2bbd3ef, TEST-MATRIX.md "How deep each rig runs"): one boot per
+     rig per configuration, a second only to confirm a failure; one interleaved speed pair per speed row (more
+     only for a row the first flags); long rigs once, and only when their code changes; nothing re-run for a
+     docs or rig commit;
   3. the paired speed run against the last release on the reference configuration, `Falcon-4:16` and `ST:mono`, the
      timed build at the shipped layout (`make prof`, common/tools/profpad.py): no row slower beyond a tick (5 ms)
      on any; fix it first, and only the owner accepts one;
