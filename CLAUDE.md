@@ -100,8 +100,16 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
   regression gate** (decided 17 Nov 2026: extra care with regressions, as people use
   the software: testing across every configuration, and no speed lost; AERA-Atari a22574e, standards/TEST-MATRIX.md's gate table). Every code candidate, in order:
   1. this repo's checks;
-  2. its rigs on every row of the gate table EContact runs on, on real TOS images and NVDI (EmuTOS is no
-     evidence for a release), each row named by describe(), a row it can't run named with why;
+  2. its rigs on the gate's core six (decided 30 Nov 2026; AERA-Atari cf6a516, TEST-MATRIX.md "The regression
+     gate's six"), on real TOS images and NVDI (EmuTOS is no evidence for a release), each row named by describe(),
+     a row it can't run named with why: the reference configuration, `Falcon-4:16` and `ST:mono` (TOS 1.04; the
+     three speed pairs), `TT:ttmed`, MiNT + XaAES (common/tests/xaaes `--machine tt`), and the accessory's first and
+     second boot on `ST-2` (acc_room.py included); one boot with NatFeats off folded into one of them. The other
+     rows run only when the change touches what they test, the report naming the trigger: the FireBee stand-in
+     when the ColdFire build changes; the network paths when network code, the gateway or TLS.OVL changes;
+     `ST:med`, `ST:low`, `STE` and `ST-1` when drawing on a 68000, memory or the start changes; `Falcon:65536`,
+     `TT:ttlow` and TT with NVDI when drawing, colours or the palette change; the 68060 and ext2 when 68030 code,
+     the overlays, file names or file access change. Where in doubt, the row runs;
   3. the paired speed run against the last release on the reference configuration, `Falcon-4:16` and `ST:mono`, the
      timed build at the shipped layout (`make prof`, common/tools/profpad.py): no row slower beyond a tick (5 ms)
      on any; fix it first, and only the owner accepts one;
