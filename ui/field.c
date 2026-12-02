@@ -989,6 +989,17 @@ static void draw_sections(DLG *d)
 	}
 }
 
+short dlg_crowded(const DLG *d)
+{
+	short i, n = 0;
+	for (i = 0; i < d->n; i++) {
+		const FIELD *f = &d->f[i];
+		if (f->page && (f->y + (f->h > 1 ? f->h : 1) > d->h - 3 || f->x + f->w > d->w))
+			n++;
+	}
+	return n;
+}
+
 static void set_page(DLG *d, short p)
 {
 	short i;

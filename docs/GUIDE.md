@@ -163,7 +163,7 @@ top right):
   contacts.google.com and import it into an On My Atari book.
 - **On My Atari**: an address book kept only on this computer.
 
-Servers want a secure connection: in **Settings > Connection** either
+Servers want a secure connection: in **Settings > Gateway** either
 type the address of the Gateway or, on a Falcon or TT (a
 68020 or better), turn on **Direct connection**. That is TLS on the
 Atari itself, in `TLS.OVL` in EContact's folder: EContact loads it into
@@ -199,7 +199,7 @@ works through it, there is nothing to do on the Raspberry Pi.
   kept).
 - To check: `sudo aera-gateway status` (`gateway/aera-gateway status`
   in the folder).
-- In EContact: **Settings > Connection**, **Gateway:** its
+- In EContact: **Settings > Gateway**, **Address:** its
   address (PI_IP), **Port:** 8180.
 
 AERA-Gateway's README (github.com/whomper/AERA-Gateway) tells the rest.
@@ -443,10 +443,11 @@ Right-click your own card > **Make this my card**. The list marks it
   copy has to be written anew, and a new account's books, wait for a
   refresh with the window open. Opening the window stops a refresh in
   the background; what it had fetched is kept.
-- **Connection**: Direct connection and the DSP, the Gateway's address and
-  port, and the log. With the DSP on, a Falcon checks the servers'
+- **Gateway**: Direct connection and the DSP, then the Gateway's address and
+  port. With the DSP on, a Falcon checks the servers'
   certificates and makes the secure connection's keys there, many
   times faster than its 68030.
+- **Advanced**: write a log (`ECONTACT.LOG`).
 
 Settings opens with Options > **Settings...** (^,), or from the menu in
 the accessory. The Options menu also has **Work offline** (no
@@ -575,7 +576,7 @@ Anything else you type meanwhile is kept for afterwards.
   an app password stops working when it is revoked or, at Apple, when
   the account's password is changed. Right-click the account on the left,
   **Account settings...**, to type a new one.
-- `ECONTACT.LOG` (Settings > Connection: the log) has the conversation
+- `ECONTACT.LOG` (Settings > Advanced: Write a log) has the conversation
   with the servers.
 - **A crash**: if EContact itself goes wrong (what would be 2 to 8 bombs),
   it says so, writes what happened to `CRASH.LOG` next to `ECONTACT.PRG` and

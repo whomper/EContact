@@ -65,7 +65,7 @@ and black and white): `make icons` makes the files from AERA-Atari's drawing,
 
    - To update: `cd ~/AERA-Gateway && ./update-pi.sh` (its settings are kept).
    - To check: `sudo aera-gateway status` (`gateway/aera-gateway status` in the folder).
-   - In EContact: **Settings > Connection**, **Gateway:** its address (`PI_IP`),
+   - In EContact: **Settings > Gateway**, **Address:** its address (`PI_IP`),
      **Port:** 8180.
 4. Reboot, choose **E-Contacts** in the Desk menu, and add your iCloud account with an
    app-specific password, not your Apple ID's own password (see [App passwords](#app-passwords-icloud-fastmail)).
@@ -128,7 +128,7 @@ Falcon, TT:  Atari (ECONTACT.ACC + TLS.OVL: TLS 1.2, RSA and curves on the DSP) 
 
 - **Through the Gateway.** The AERA Gateway's `dav` service (`ecalgate.py`) serves EContact as it serves
   ECal, and `ECONTACT.ACC` can use it too, on any Atari. If ECal already works through your Gateway,
-  type the same address and port in **Settings > Connection**.
+  type the same address and port in **Settings > Gateway**.
 - **A Direct connection.** TLS 1.2 on the Falcon or TT (a 68020 or better) with BearSSL, in
   `TLS.OVL`, the AERA family's one file (the guidelines 7.4): EContact loads it into its own memory
   the first time it is needed, about 140 KB, and an ST never does. On a Falcon the DSP56001 does the

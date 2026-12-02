@@ -248,6 +248,10 @@ struct DLG {
 	short family;		/* the family's Settings page (6.1): the names two cells in, the heading plain */
 };
 short dlg_run(DLG *d);
+/* a page's fields in the row of air over the buttons (row h - 3) or below it,
+   or past the box's width: 0 is right (6.1, decided 2 Dec 2026; as common's
+   settings_crowded) */
+short dlg_crowded(const DLG *d);
 /* 1 when dialogs are drawn in the 3D look (5.6) */
 int dlg_look3d(void);
 void  dlg_redraw_field(DLG *d, short i);

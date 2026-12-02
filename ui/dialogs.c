@@ -237,19 +237,21 @@ static const short after_min[] = { 0, 2, 5, 15 };
 static const char *const sort_items[] = { "  Last name", "  First name" };
 static const char *const show_items[] = { "  First Last", "  Last, First" };
 
-/* the family's pages, in 6.1's order: General, the app's own, Secure
-   (Direct connection and the Gateway, 7.3), Advanced (logs); the layout
+/* the family's pages, in 6.1's order: General, the app's own, Gateway
+   (Direct connection and the Gateway, 7.3; Secure until decided 2 Dec
+   2026), Advanced (logs); the layout
    that of common's settings.c (list 13, a page at 15, Cancel and OK at
    W - 24 and W - 12 on row H - 2), in EContact's own dialog: the
    engine's 10 KB would cost a 1 MB ST's first boot 9 of its 350
-   contacts (the hub, 17 Nov 2026) */
-enum { S_GENERAL = 1, S_REFRESH, S_SECURE, S_ADVANCED };
-static const char *const section_names[] = { "General", "Refresh", "Secure", "Advanced" };
+   contacts (the AERA Orchestrator, 17 Nov 2026) */
+enum { S_GENERAL = 1, S_REFRESH, S_GATEWAY, S_ADVANCED };
+static const char *const section_names[] = { "General", "Refresh", "Gateway", "Advanced" };
 
 #define SIDE 12
 #define CX (SIDE + 2)	/* a page's column, 15 from the box's edge */
 #define SW 54		/* the box 57 wide: the list's 13 and a page's 42 */
-#define SH 13		/* rows: the tallest page, an empty row, Cancel and OK, an empty row */
+#define SH 13		/* rows: the tallest page (3 to 9), a row of air (10), Cancel and OK (11), an empty row:
+			   dlg_crowded says 0 (6.1, decided 2 Dec 2026) */
 
 static void settings(short first)
 {
@@ -334,7 +336,7 @@ static void settings(short first)
 	for (i = L11; i <= N3; i++)
 		f[i].page = S_REFRESH;
 
-	/* Secure: Direct connection, then the Gateway (6.1, 7.3) */
+	/* Gateway: Direct connection, then the Gateway (6.1, 7.3) */
 	row = 3;
 	put(&f[C1], FT_CHECK, 0, CX, row, 40, "Direct connection: TLS on this Atari");
 	f[C1].val = opt.falcon;
@@ -354,7 +356,7 @@ static void settings(short first)
 	row++;
 	put(&f[N4], FT_LABEL, FF_LTR, CX + 8, row, 0, "aera-gateway install dav");
 	for (i = C1; i <= N4; i++)
-		f[i].page = S_SECURE;
+		f[i].page = S_GATEWAY;
 
 	/* Advanced */
 	row = 3;
@@ -378,6 +380,11 @@ static void settings(short first)
 	d.side = SIDE;
 	d.family = 1;
 	d.page = first;
+	if (nf_on) {
+		char m[48];
+		snprintf(m, sizeof(m), "SETTINGS crowded=%d", dlg_crowded(&d));
+		nf_debug(m);
+	}
 	for (;;) {
 		long pn;
 		r = dlg_run(&d);
@@ -389,7 +396,7 @@ static void settings(short first)
 		if (pn >= 1 && pn <= 65535)
 			break;
 		alert(1, "[1][Please type the Gateway's port:|a number from 1 to 65535.][ OK ]");
-		d.page = S_SECURE;
+		d.page = S_GATEWAY;
 	}
 
 	if (opt.sort_first != f[F1].val || opt.last_first != f[F2].val) {
@@ -427,7 +434,7 @@ void dlg_settings(void)
 
 void dlg_connection(void)
 {
-	settings(S_SECURE);
+	settings(S_GATEWAY);
 }
 
 /* the keys, as a table: headings, the keys in one column and what they
