@@ -2,19 +2,19 @@
 
 <img src="docs/icon.png" width="96" align="right" alt="EContact icon: an address card with a tab at the top, a blue portrait of a person on the left and lines of text on the right">
 
-An address book for the Atari ST, STE, TT and Falcon, written in C for GEM, that syncs with iCloud and
+An address book for the Atari ST, STE, TT, Falcon and FireBee, written in C for GEM, that syncs with iCloud and
 other CardDAV servers.
 
 **Highlights**
 
 - **Like the Mac's Contacts:** groups on the left, people under a search field, the chosen card on the right
-- **iCloud and CardDAV** (Fastmail, Nextcloud, Radicale...), synced both ways
-- **Contacts' photos**, from the card or iCloud's links, on any screen
-- **Groups**, as iCloud keeps them and as Nextcloud does
-- **The address book of [EMail](https://github.com/whomper/EMail) and [ECal](https://github.com/whomper/ECal):** pick people to write to and to invite
+- **iCloud and CardDAV** (Fastmail, Nextcloud, Radicale...), synced both ways, with their groups
+- **Contacts' photos**, JPEG and PNG, on any screen, in their own colours in 256
+- **The address book of [EMail](https://github.com/whomper/EMail) and [ECal](https://github.com/whomper/ECal):** pick people to write to and to invite, even while EContact isn't loaded
 - **A desk accessory or a program**, with right-click menus, drag and drop and iconify
+- **Every Atari:** ST, STE, TT and Falcon, and the FireBee in a package of its own
+- **Secure:** TLS 1.2 on a TT, Falcon or FireBee, the curves on the Falcon's DSP; the AERA Gateway for an ST or STE
 - **Several contacts at once:** Shift+click, Control+click, Select all
-- **Secure:** TLS 1.2 on a Falcon or TT, the curves on the Falcon's DSP
 - **Hebrew** names and notes right to left, the Israeli keyboard on F10
 - **Works offline** from its own copy; vCard import and export
 
@@ -36,34 +36,31 @@ ST, STE, TT or Falcon, or `econtact-x.y-firebee.zip` for a FireBee. Both hold th
 
 1. Copy `econtact.acc` to the root of your boot drive (2 MB or more; on a 1 MB ST start `econtact.prg`
    from the desktop instead).
-2. Put the other files in a folder of your choice; the first time it opens, EContact asks where it is.
+2. Put the other files in a folder; the first time it opens, EContact asks where.
 3. On an ST or STE, set up the AERA Gateway (below).
 4. Reboot, choose **E-Contacts** in the Desk menu and add your account, with an
    [app password](docs/GUIDE.md#app-passwords-icloud-fastmail) for iCloud or Fastmail.
 
-**Needs:** TOS 1.04 to 4.x, EmuTOS, MagiC or MiNT; ST high or medium, TT or Falcon resolution; 1 MB of
-RAM for the program, 2 MB for the accessory (on a 1 MB machine its Desk entry only says to take it off the boot
-drive); STinG or MiNTnet.
+**Needs:** TOS 1.04 to 4.x, EmuTOS, MagiC, MiNT or FireTOS; ST high or medium, TT or Falcon resolution;
+1 MB of RAM for the program, 2 MB for the accessory; STinG or MiNTnet.
 
-The whole setup (the Gateway's commands, updating, FOLDRxxx and STinG's settings) is in
-[docs/SETUP.md](docs/SETUP.md); using it is in the [user guide](docs/GUIDE.md); how it works (photos,
-memory, EMail and ECal) in [docs/DETAILS.md](docs/DETAILS.md).
+The whole setup is in [docs/SETUP.md](docs/SETUP.md), using it in the [user guide](docs/GUIDE.md), how it
+works in [docs/DETAILS.md](docs/DETAILS.md).
 
 ## How it reaches the servers
 
-Contacts servers want HTTPS. A Falcon or TT does it itself (a Direct connection, `tls.ovl`); an ST or STE
-goes through the [AERA Gateway](https://github.com/whomper/AERA-Gateway#readme), a small service on a
-Raspberry Pi at home that EContact shares with ECal and EMail: EContact sends it plain HTTP and the
-Gateway talks HTTPS to the server. On a Falcon or TT the Gateway is optional, and an On My Atari
-address book needs no server at all.
+Contacts servers want HTTPS. A TT, Falcon or FireBee does it itself (a Direct connection, `tls.ovl`); an
+ST or STE goes through the [AERA Gateway](https://github.com/whomper/AERA-Gateway#readme), a small service
+on a Raspberry Pi at home shared with ECal and EMail, which talks HTTPS to the server for it. An On My
+Atari address book needs no server at all.
 
 ## Building
 
 ```sh
 sudo apt install gcc-m68k-linux-gnu python3 zip
-make          # binary/: econtact.acc, econtact.prg, roots.dat, tls.ovl, tlsfb.ovl, pic.ovl (and econtact.hyp with hcp)
-make firebee  # binary/firebee/: the FireBee's econtact.prg and .acc (common's mkfirebee.py)
-make dist     # dist/: econtact-x.y.zip and econtact-x.y-firebee.zip
+make          # binary/: the programs and their files (econtact.hyp too, with hcp)
+make firebee  # binary/firebee/: the FireBee's programs
+make dist     # dist/: the two zips
 ```
 
 Releases, the help file and the icons: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
