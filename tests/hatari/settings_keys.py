@@ -37,10 +37,16 @@ def check(what, ok):
     fails += not ok
 
 
-def differ(a, b):
-    """pixels that differ between two screenshots"""
+def differ(a, b, pointer=None):
+    """pixels that differ between two screenshots; pointer (x, y): the mouse pointer's box there left out (the
+    pointer follows the host's moves, so two paths to the same place can end a pixel apart: ST:med's
+    half-height lines)"""
     d = ImageChops.difference(Image.open(a).convert("L"), Image.open(b).convert("L"))
-    return sum(1 for v in d.getdata() if v)
+    if pointer:
+        x, y = pointer
+        d.paste(0, (max(0, x - 4), max(0, y - 4), x + 24, y + 40))
+    return sum(1 for v in d.get_flattened_data() if v) if hasattr(d, "get_flattened_data") else \
+        sum(1 for v in d.getdata() if v)
 
 
 def main():
@@ -171,7 +177,7 @@ def main():
             for to, name, other in ((1, "refresh", 2), (2, "gateway", 1)):
                 a = via(0, to, name + "-from-general")
                 b = via(other, to, name + "-from-" + ("gateway", "refresh")[to - 1])
-                n = differ(a, b)
+                n = differ(a, b, (names[0], names[1] + to * names[2]))
                 check("%s from General as from %s (%d pixels differ)" % (name.capitalize(),
                       ("Gateway", "Refresh")[to - 1], n), n == 0)
     finally:
