@@ -444,10 +444,14 @@ Right-click your own card > **Make this my card**. The list marks it
   refresh with the window open. Opening the window stops a refresh in
   the background; what it had fetched is kept.
 - **Gateway**: Direct connection and the DSP, then the Gateway's address and
-  port. With the DSP on, a Falcon checks the servers'
-  certificates and makes the secure connection's keys there, many
-  times faster than its 68030.
-- **Advanced**: write a log (`ECONTACT.LOG`).
+  port. Direct connection needs a 68020 or better (a TT, Falcon or FireBee) and
+  `TLS.OVL`, `CACERT.PEM` and `ROOTS.DAT` in EContact's folder. With the DSP on,
+  a Falcon checks the servers' certificates and makes the secure connection's
+  keys there, many times faster than its 68030. The Gateway serves EContact once
+  `aera-gateway install dav` has run on it (see below).
+
+The log (`ECONTACT.LOG`) is turned on and off in the Options menu:
+**Write a log**.
 
 Settings opens with Options > **Settings...** (^,), or from the menu in
 the accessory. The Options menu also has **Work offline** (no
@@ -576,7 +580,7 @@ Anything else you type meanwhile is kept for afterwards.
   an app password stops working when it is revoked or, at Apple, when
   the account's password is changed. Right-click the account on the left,
   **Account settings...**, to type a new one.
-- `ECONTACT.LOG` (Settings > Advanced: Write a log) has the conversation
+- `ECONTACT.LOG` (Options > Write a log) has the conversation
   with the servers.
 - **A crash**: if EContact itself goes wrong (what would be 2 to 8 bombs),
   it says so, writes what happened to `CRASH.LOG` next to `ECONTACT.PRG` and

@@ -981,7 +981,9 @@ static void draw_sections(DLG *d)
 	short hx = box.x + pad + (d->side + 2) * cw, hy = box.y + pad + rh;
 	section_rows(d);
 	line_col(lx, box.y + ch + 6, lx, box.y + box.h - 4, 1);
-	if (d->page >= 1 && d->page <= d->npages) {
+	/* the family's Settings: no heading and no line over a page, the
+	   list's bar names it (guidelines 3.1, 6.4; decided 3 Dec 2026) */
+	if (!d->family && d->page >= 1 && d->page <= d->npages) {
 		const char *s = d->pages[d->page - 1];
 		text_at(hx, hy, s, (long)strlen(s), d->w - d->side - 2,
 			TX_LTR | (d->family ? 0 : TX_BOLD) | (bg ? 0 : TX_WHITE));

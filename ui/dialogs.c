@@ -239,26 +239,27 @@ static const char *const show_items[] = { "  First Last", "  Last, First" };
 
 /* the family's pages, in 6.1's order: General, the app's own, Gateway
    (Direct connection and the Gateway, 7.3; Secure until decided 2 Dec
-   2026), Advanced (logs); the layout
+   2026); no Advanced page, the log in the Options menu alone, and no
+   heading or explanation on a page, each page from row 2 (decided 3 Dec
+   2026: guidelines 3.1, 6.4; what a setting does is the help's); the layout
    that of common's settings.c (list 13, a page at 15, Cancel and OK at
    W - 24 and W - 12 on row H - 2), in EContact's own dialog: the
    engine's 10 KB would cost a 1 MB ST's first boot 9 of its 350
    contacts (the AERA Orchestrator, 17 Nov 2026) */
-enum { S_GENERAL = 1, S_REFRESH, S_GATEWAY, S_ADVANCED };
-static const char *const section_names[] = { "General", "Refresh", "Gateway", "Advanced" };
+enum { S_GENERAL = 1, S_REFRESH, S_GATEWAY };
+static const char *const section_names[] = { "General", "Refresh", "Gateway" };
 
 #define SIDE 12
 #define CX (SIDE + 2)	/* a page's column, 15 from the box's edge */
-#define SW 54		/* the box 57 wide: the list's 13 and a page's 42 */
-#define SH 13		/* rows: the tallest page (3 to 9), a row of air (10), Cancel and OK (11), an empty row:
+#define SW 72		/* the box 75 wide: the list's 13 and a page's 60 (the Direct connection tick's 58) */
+#define SH 12		/* rows: the tallest page (2 to 8), a row of air (9), Cancel and OK (10), an empty row:
 			   dlg_crowded says 0 (6.1, decided 2 Dec 2026) */
 
 static void settings(short first)
 {
 	enum { L1, F1, L2, F2, L3, F3, L6, F6,
-	       L11, F11, F12, L13, F13, N3,
-	       C1, C2, N1, L7, N2, C3, L8, C4, N4,
-	       C7,
+	       L11, F11, F12, L13, F13,
+	       C1, C2, L7, N2, C3, L8, C4,
 	       BCAN, BOK, N };
 	FIELD f[N];
 	DLG d;
@@ -267,7 +268,6 @@ static void settings(short first)
 	static const char *book_items[MAXBOOK];
 	short book_id[MAXBOOK], nb = 0;
 	short r, i, row;
-	int can_falcon = get_cookie(0x5F435055L) >= 20;	/* _CPU: 68020 or better */
 	str_copy(gate, opt.gate, sizeof(gate));
 	snprintf(port, sizeof(port), "%u", opt.gateport);
 	for (i = 0; i < nbooks && nb < MAXBOOK; i++)
@@ -283,7 +283,7 @@ static void settings(short first)
 	}
 
 	/* General */
-	row = 3;
+	row = 2;
 	put(&f[L1], FT_LABEL, 0, CX, row, 0, "Sort by:");
 	put(&f[F1], FT_RADIO, 0, CX, row + 1, 2 * 14, 0);
 	f[F1].items = sort_items;
@@ -311,7 +311,7 @@ static void settings(short first)
 		f[i].page = S_GENERAL;
 
 	/* Refresh */
-	row = 3;
+	row = 2;
 	put(&f[L11], FT_LABEL, 0, CX, row, 0, "Refresh all:");
 	put(&f[F11], FT_RADIO, 0, CX, row + 1, 4 * 10, 0);
 	f[F11].items = refresh_items;
@@ -330,22 +330,16 @@ static void settings(short first)
 	for (i = 0; i < 4; i++)
 		if (after_min[i] == opt.sync_after)
 			f[F13].val = i;
-	row += 2;
-	/* (words under a setting: 3 columns in, 38 characters at most, 6.1) */
-	put(&f[N3], FT_LABEL, FF_LTR, CX + 3, row, 0, "With the accessory's window closed too");
-	for (i = L11; i <= N3; i++)
+	for (i = L11; i <= F13; i++)
 		f[i].page = S_REFRESH;
 
 	/* Gateway: Direct connection, then the Gateway (6.1, 7.3) */
-	row = 3;
-	put(&f[C1], FT_CHECK, 0, CX, row, 40, "Direct connection: TLS on this Atari");
+	row = 2;
+	put(&f[C1], FT_CHECK, 0, CX, row, 58, "Direct connection: TLS on this Atari (68020 or better)");
 	f[C1].val = opt.falcon;
 	row++;
 	put(&f[C2], FT_CHECK, 0, CX + 3, row, 37, "Check certificates on the DSP");
 	f[C2].val = opt.dsp;
-	row++;
-	put(&f[N1], FT_LABEL, FF_LTR, CX + 3, row, 0, can_falcon ? "Needs TLS.OVL, CACERT.PEM, ROOTS.DAT"
-							  : "Needs a 68020 or better (TT, Falcon)");
 	row += 2;
 	put(&f[L7], FT_LABEL, 0, CX, row, 0, "Through the Gateway:");
 	row++;
@@ -353,16 +347,8 @@ static void settings(short first)
 	text(&f[C3], FF_LTR, CX + 8, row, 18, gate, sizeof(gate));
 	put(&f[L8], FT_LABEL, 0, CX + 28, row, 0, "Port");
 	text(&f[C4], FF_LTR | FF_DIGITS, CX + 33, row, 6, port, 6);
-	row++;
-	put(&f[N4], FT_LABEL, FF_LTR, CX + 8, row, 0, "aera-gateway install dav");
-	for (i = C1; i <= N4; i++)
+	for (i = C1; i <= C4; i++)
 		f[i].page = S_GATEWAY;
-
-	/* Advanced */
-	row = 3;
-	put(&f[C7], FT_CHECK, 0, CX, row, 40, "Write a log (ECONTACT.LOG)");
-	f[C7].val = opt.log;
-	f[C7].page = S_ADVANCED;
 
 	row = SH - 2;		/* row H - 2 */
 	put(&f[BCAN], FT_BUTTON, FF_CANCEL, SW - 24 + 2, row, 10, "Cancel");
@@ -376,7 +362,7 @@ static void settings(short first)
 	d.h = SH;
 	d.focus = -1;
 	d.pages = section_names;
-	d.npages = 4;
+	d.npages = 3;
 	d.side = SIDE;
 	d.family = 1;
 	d.page = first;
@@ -416,7 +402,6 @@ static void settings(short first)
 	str_copy(opt.gate, gate, sizeof(opt.gate));
 	opt.gateport = (unsigned short)atol(port);
 	opt.dsp = f[C2].val;
-	opt.log = f[C7].val;
 	if (f[C1].val != opt.falcon)
 		falcon_mode_set(f[C1].val);
 	falcon_dsp_init();

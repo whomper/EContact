@@ -6,15 +6,14 @@
     tests/hatari/settings_keys.py WORK [MACHINE]      (ST:mono by default)
 
 ECONTACT.PRG with the sample book; ^, opens Settings on General, its page list in the focus (no text field there):
-- Down, Down, Down: Refresh, Gateway, Advanced, each shown (a screenshot of every page, for comparing with common's
+- Down, Down: Refresh, Gateway, each shown (no Advanced page, no heading: decided 3 Dec 2026) (a screenshot of every page, for comparing with common's
   settings.c); Settings said "SETTINGS crowded=0" (dlg_crowded: nothing in the row of air over Cancel and OK);
-- Up, Up: Gateway; Up: Refresh; Tab: Refresh all's radio group, its ring; Right: 15 min; Tab: the tick; Space: it
+- Up, Up: General; Down: Refresh; Tab: Refresh all's radio group, its ring; Right: 15 min; Tab: the tick; Space: it
   turns; Esc: nothing kept, ECONTACT.INF as it was;
 - again: Down to Refresh, Tab, Right, Return (OK): REFRESH=15 in ECONTACT.INF;
 - Gateway's port 0 and OK: refused with an alert, the dialog open (D30); Return, Esc: nothing kept;
 - a page switch leaves nothing behind (6.1, decided 2 Dec 2026): each page clicked in the list from General, the
-  fullest, is the same screen as that page clicked from Advanced, the emptiest (Advanced: from General and from
-  Refresh).
+  fullest, is the same screen as that page clicked from the other page.
 Screenshots in WORK/shots.
 """
 import os
@@ -77,22 +76,22 @@ def main():
         r.ctrl(",")
         time.sleep(3)
         pages = [r.shot("1-general")]
-        for name in ("refresh", "gateway", "advanced"):
+        for name in ("refresh", "gateway"):
             r.key(K["DOWN"])
             time.sleep(2)
             pages.append(r.shot("1-" + name))
         check("Down shows each page in turn (each screen another)",
-              all(differ(pages[i], pages[i + 1]) > 200 for i in range(3)))
+              all(differ(pages[i], pages[i + 1]) > 200 for i in range(2)))
         crowd = re.findall(r"SETTINGS crowded=(\d+)", open(os.path.join(work, "hatari.log"), errors="replace").read())
         check("nothing in the row of air over Cancel and OK (SETTINGS crowded=%s)" % crowd[:1], crowd[:1] == ["0"])
         names = page_list(pages[0], pages[1])
 
         print("2. a radio group and a tick by the keys, then Esc")
-        for _ in range(3):
+        for _ in range(2):
             r.key(K["UP"])
             time.sleep(1.5)
-        refresh = r.shot("2-refresh-again")
-        check("Up, Up, Up: back on General", differ(refresh, pages[0]) < 50)
+        refresh = r.shot("2-general-again")
+        check("Up, Up: back on General", differ(refresh, pages[0]) < 50)
         r.key(K["DOWN"])
         time.sleep(1.5)
         r.key(K["TAB"])
@@ -169,12 +168,12 @@ def main():
                 r.key(K["UNDO"])
                 time.sleep(2)
                 return shot
-            for to, name in ((1, "refresh"), (2, "gateway"), (3, "advanced")):
+            for to, name, other in ((1, "refresh", 2), (2, "gateway", 1)):
                 a = via(0, to, name + "-from-general")
-                b = via(3 if to != 3 else 1, to, name + "-from-" + ("advanced" if to != 3 else "refresh"))
+                b = via(other, to, name + "-from-" + ("gateway", "refresh")[to - 1])
                 n = differ(a, b)
                 check("%s from General as from %s (%d pixels differ)" % (name.capitalize(),
-                      "Advanced" if to != 3 else "Refresh", n), n == 0)
+                      ("Gateway", "Refresh")[to - 1], n), n == 0)
     finally:
         r.stop()
     print("all passed" if not fails else "%d failed" % fails)
