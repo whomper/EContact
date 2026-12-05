@@ -5,7 +5,10 @@
 the window's right edge takes the AES's slider column), in Hatari with
 ECONTACT.PRG and a card longer than the window:
 
-    tests/hatari/card_scroll.py WORK [MACHINE]
+    tests/hatari/card_scroll.py WORK [MACHINE] [--acc]
+
+(--acc: the accessory, ECONTACT.ACC from the Desk menu, on ST-2 or the
+Falcon; else ECONTACT.PRG)
 
 - the window's down arrow scrolls the card, and the list beside it stays;
   one click one line, ten ten (the guidelines 5.1, "One click, one step":
@@ -13,10 +16,18 @@ ECONTACT.PRG and a card longer than the window:
   drops the echo);
 - the track under the slider scrolls it a page, one, not two;
 - the track over the slider and the up arrow bring it back as it was;
+- five short presses of the down arrow (30 to 150 ms, half a second
+  apart) move it a line each, and the arrow held 1.5 s several lines
+  (common's gem_emu.c: TOS 4.04 repeated every 20 ms from the press, so a
+  click on a fast Falcon moved two pages; now the first step, then one
+  each 60 ms after 250 ms): each counted by the up arrow's clicks that
+  bring the card back to its top, one line each, and printed (a line is
+  one WM_ARROWED: card_arrowed takes one step a message);
 - a short card, chosen next, starts from its top and fits.
 Screenshots in WORK/shots.
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -75,9 +86,17 @@ def view_foot(png, x0, x1, h):
     return h - 35
 
 
+def press(r, x, y, ms):
+    """the button held ms on (x, y), the pointer already there"""
+    r.xdo("mousedown", "1")
+    time.sleep(ms / 1000)
+    r.xdo("mouseup", "1")
+
+
 def main():
+    acc = "--acc" in sys.argv
     args = [a for a in sys.argv if not a.startswith("--")]
-    work, machine = os.path.abspath(args[1]), machine_arg(args, 2, "Falcon:16")
+    work, machine = os.path.abspath(args[1]), machine_arg(args, 2, "ST-2:mono" if acc else "Falcon:16")
     shutil.rmtree(work, ignore_errors=True)
     hd = os.path.join(work, "hd")
     os.makedirs(hd)
@@ -98,10 +117,20 @@ def main():
     subprocess.run([CLI, hd, "import", "Contacts", vcf], check=True, stdout=subprocess.DEVNULL)
     inf = os.path.join(hd, "econtact.inf")
     t = open(inf, "rb").read().replace(b"\nSYNC_OPEN=1", b"\nSYNC_OPEN=0")
+    if acc:     # the accessory reads FOLDER= (the program its own folder)
+        t = re.sub(rb"\nFOLDER=[^\r\n]*", rb"\nFOLDER=C:\\", t)
     open(inf, "wb").write(t)
-    shutil.copy(os.path.join(ROOT, "binary", "econtact.prg"), hd)
-    r = Rig(work, machine)
+    if acc:
+        shutil.copy(os.path.join(ROOT, "binary", "econtact.acc"), hd)
+    else:
+        shutil.copy(os.path.join(ROOT, "binary", "econtact.prg"), hd)
+    r = Rig(work, machine, **({"auto": ""} if acc else {}))
     try:
+        if acc:
+            time.sleep(15)
+            r.click(30, 8)              # Desk
+            time.sleep(1.5)
+            r.click(60, 59)             # EContact
         time.sleep(20)
         from PIL import Image
         away = lambda: (r.move(w - 60, h // 2), time.sleep(1))     # noqa: E731
@@ -155,6 +184,38 @@ def main():
         away()
         s3 = r.shot("3-back")
         check("the up arrow back to its top: as it began", region(s0, card) == region(s3, card))
+
+        def back_to_top(what, guess):
+            """the up arrow clicked, a line each, until the card is as it
+            began: how many lines it had gone (-1: not back in 60)"""
+            n = 0
+            for k in [guess] + [1] * 60:
+                for _ in range(k):
+                    r.click(*up)
+                    time.sleep(1)
+                n += k
+                away()
+                if region(s0, card) == region(r.shot("5-back-%s-%d" % (what, n)), card):
+                    return n
+            return -1
+        r.move(*down)
+        for ms in (30, 60, 90, 120, 150):  # five short presses, half a second apart
+            press(r, *down, ms)
+            time.sleep(0.5)
+        time.sleep(1)
+        away()
+        s5 = r.shot("5-short")
+        n = back_to_top("short", max(0, shift_of(s0, s5, cardm, 6) // 20 - 1))
+        print("   five short presses (30-150 ms): %d lines, %d WM_ARROWED" % (n, n))
+        check("five short presses, a line each", n == 5)
+        r.move(*down)
+        press(r, *down, 1500)              # held: the AES's repeats, one each 60 ms at most
+        time.sleep(1.5)
+        away()
+        s6 = r.shot("6-held")
+        n = back_to_top("held", max(0, shift_of(s0, s6, cardm, 6) // 20 - 1))
+        print("   the arrow held 1.5 s: %d lines, %d WM_ARROWED" % (n, n))
+        check("the arrow held 1.5 s, several lines (3 to 30)", 3 <= n <= 30)
         r.key(0x50)                     # down: Sam Short
         time.sleep(3)
         away()
