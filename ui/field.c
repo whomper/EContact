@@ -1063,6 +1063,22 @@ static void draw_all(DLG *d)
 
 static int redraw_off;		/* the progress box's lines: offdraw (dlg_redraw_field) */
 
+/* a text field's ground is cleared 3 pixels past its frame (its ring): a
+   field that close, a row of ST medium's 8-pixel font under it, lost its
+   top line (esc_test.py on ST:med, 2.20 too), so it is drawn again */
+static void redraw_touched(DLG *d, short i, const GRECT *r)
+{
+	short j;
+	for (j = 0; j < d->n; j++) {
+		GRECT q;
+		if (j == i || !shown_now(&d->f[j]) || d->f[j].type == FT_BUTTON)
+			continue;
+		field_rect(&d->f[j], &q);
+		if (rect_and(&q, r))
+			draw_field(d, j);
+	}
+}
+
 void dlg_redraw_field(DLG *d, short i)
 {
 	GRECT r;
@@ -1093,6 +1109,8 @@ void dlg_redraw_field(DLG *d, short i)
 		int off = redraw_off && !dlg_win && rect_and(&c, &box) && off_begin(vdi_h, c.x, c.y, c.w, c.h);
 		fill(&r, bg);
 		draw_field(d, i);
+		if (!(f->type == FT_LABEL || f->type == FT_HEAD || f->type == FT_CHECK || f->type == FT_COLOR))
+			redraw_touched(d, i, &r);
 		if (off) {
 			off_end();
 			clip_dlg(0);	/* (off_begin set the VDI's clip to the piece) */

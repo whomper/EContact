@@ -137,8 +137,8 @@ $(BIN)/econtact.prg: $(BIN)/econtact.acc
 # progbar.c; main.c and cpualert.c's Desk entry): all 1,778 at 2.18's.
 # 2.20: against 2.19 (common's ovl.c; field.c and dialogs.c's Settings):
 # all 2,180 at 2.19's.
-# 2.21: against 2.20 (common's gem_emu.c, linked last: png's pads after it):
-# all 2,316 at 2.20's.
+# 2.21: against 2.20 (common's gem_emu.c, linked last: png's pads after it;
+# field.c's redraw_touched): all 2,205 outside field.o at 2.20's.
 # name:code[:bss[:ro[:data[:strings]]]] bytes, worked out with
 # common/tools/profpad.py --ship (the last release's ELF) over this link's objects:
 # change them when one of these objects' code or BSS changes, measured
@@ -146,7 +146,7 @@ $(BIN)/econtact.prg: $(BIN)/econtact.acc
 
 , := ,
 LPAD    := nf:18:0:118 crash:252 ovl:208 bidi:0:252 http:104:100:196 photo:12:246 libc:156:244:252:252 plat_tos:244 \
-           gem:212 main:62 draw:114:254 popup:54:240 dsp_ovl:0:0:248 sidebar:0:0:0:252 card:128:236 field:110:0:4 \
+           gem:212 main:62 draw:114:254 popup:54:240 dsp_ovl:0:0:248 sidebar:0:0:0:252 card:128:236 field:236:0:4 \
            accmem:96:252 av:182 aboutbox:204:0:0:4 dd:0:240 offdraw:250:248 click:0:0:246 pic:28 progbar:148 \
            cpucheck:0:0:254 gem_emu:0:0:16:228:166
 ifeq ($(PADS),no)
