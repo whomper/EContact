@@ -216,8 +216,18 @@ def profile_stop(r, d):
 def profile_report(r, con, d, name):
     """hatari_profile's totals: the functions, the costs of what they
     call put on them too (the TOS's own, in ROM, are counted apart)"""
-    time.sleep(1)
     raw = os.path.join(d, "prof-%02d.txt" % NPROF[0])
+    # Hatari writes the file at the turn's end, which can come seconds
+    # after the action (a press held, a card drawn in bands): read it once
+    # it is there and its size has stayed put (2.21's run read a row's
+    # before it was written: an empty section)
+    last, end = -1, time.time() + 60
+    while time.time() < end:
+        size = os.path.getsize(raw) if os.path.exists(raw) else -1
+        if size > 0 and size == last:
+            break
+        last = size
+        time.sleep(1)
     syms = ["-a", r.abs_symbols] if getattr(r, "abs_symbols", None) else ["-r", os.path.join(d, "symbols.txt")]
     out = subprocess.run(["hatari_profile"] + syms + ["-s", "-t", "-p",
                           "-f", "25", raw], capture_output=True, text=True)
@@ -229,17 +239,18 @@ def prg_actions(r, con, run, d):
     w, h = screen_rows(r)
     ch = 8 if h <= 200 else 16
 
-    def act(name, limit, fn, secs=1.5, drawn=None, park=True):
+    def act(name, limit, fn, secs=1.5, drawn=None, park=True, prof=True):
         if park:		# (not with the button held: a drag)
             r.move(w - 20, h - 4)
             time.sleep(0.5)
-        if PROFILE:
+        prof = PROFILE and prof
+        if prof:
             profiled(r, con, d, name, fn)
         else:
             con.mark()
             fn()
         settle(r, secs)
-        if PROFILE:
+        if prof:
             profile_report(r, con, d, name)
         gaps, dr = con.since()
         run.add(name, limit, gaps, max([g for g, t in dr if t == drawn] or [0]) if drawn else None)
@@ -329,8 +340,11 @@ def prg_actions(r, con, run, d):
         if y0 is not None:
             for k in (1, 2):
                 ty = y0 + k * rh + rh // 2
+                # (not profiled: the press's turn ends only at the release,
+                # which would have its file written after the next action's)
                 act("a row pressed: drawn chosen", T_KEY,
-                    lambda: (r.move(x0 - 60, ty), time.sleep(0.5), con.mark(), r.xdo("mousedown", "1")), secs=1.5)
+                    lambda: (r.move(x0 - 60, ty), time.sleep(0.5), con.mark(), r.xdo("mousedown", "1")), secs=1.5,
+                    prof=False)
                 act("let go: its card", T_KEY, lambda: r.xdo("mouseup", "1"), secs=4, park=False)
                 if chosen_y() != y0:
                     break
@@ -350,7 +364,8 @@ def prg_actions(r, con, run, d):
     whole("Settings closed")
     r.key(K["DOWN"])			# the list's turn again (the search field had it)
     settle(r, 2)
-    act("Delete: its alert", T_DIALOG, lambda: r.key(K["DELETE"]))
+    # (not profiled: the AES's alert holds the turn until it is answered)
+    act("Delete: its alert", T_DIALOG, lambda: r.key(K["DELETE"]), prof=False)
     act("Return (Cancel): uncovered", T_WINDOW, lambda: r.key(K["RETURN"]))
     whole("the alert answered")
     act("Return: the editor opened", T_DIALOG, lambda: r.key(K["RETURN"]), secs=2)
