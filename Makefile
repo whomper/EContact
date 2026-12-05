@@ -74,6 +74,9 @@ CORE    := util charset conn ovl bidi secret futil ctime xml http vcard carddav 
 # (linked last, after cpucheck: 2.15's PNG photos, so the code before them stays
 # where 2.14 had it; the host builds take them with the core)
 CORE_END := inflate png
+# gem_emu: common's one click, one step on TOS's and EmuTOS's own AES, its
+# evnt_multi_emu taking gem.c's weak alias (gem.h); linked after every other
+# object (2.21), so nothing before it moves
 ATARI   := libc tos plat_tos net_tos sting gem tls_ovl pic_ovl bigbuf
 UI      := main evwrap win draw popup panebar dsp_ovl sidebar list card editor dialogs field about font fontsel accmem help av av_people alert dialog aboutbox iconify clip dd mbar twin busy bgwork people_ask answer notify aboutline text offdraw click hebkey pic arrowed tooltip progbar dlgbuild
 
@@ -81,7 +84,8 @@ OBJDIR  := build
 OBJS    := $(OBJDIR)/crt0.o $(OBJDIR)/sting_s.o $(OBJDIR)/nf.o $(OBJDIR)/tjpgd.o $(OBJDIR)/crash.o $(OBJDIR)/crash_s.o \
            $(addprefix $(OBJDIR)/,$(addsuffix .o,$(CORE) $(ATARI) $(UI))) \
            $(addprefix $(OBJDIR)/bssl/,$(addsuffix .o,$(notdir $(STBSSL)))) $(OBJDIR)/version.o \
-           $(OBJDIR)/cpualert.o $(OBJDIR)/cpucheck.o $(addprefix $(OBJDIR)/,$(addsuffix .o,$(CORE_END)))
+           $(OBJDIR)/cpualert.o $(OBJDIR)/cpucheck.o $(addprefix $(OBJDIR)/,$(addsuffix .o,$(CORE_END))) \
+           $(OBJDIR)/gem_emu.o
 HDRS    := $(wildcard src/*.h atari/*.h atari/include/*.h ui/*.h \
            common/src/*.h common/atari/*.h common/atari/include/*.h common/ui/*.h common/dsp/*.h \
            third_party/tjpgd/*.h)
@@ -133,16 +137,18 @@ $(BIN)/econtact.prg: $(BIN)/econtact.acc
 # progbar.c; main.c and cpualert.c's Desk entry): all 1,778 at 2.18's.
 # 2.20: against 2.19 (common's ovl.c; field.c and dialogs.c's Settings):
 # all 2,180 at 2.19's.
+# 2.21: against 2.20 (common's gem_emu.c, linked last: png's pads after it):
+# all 2,316 at 2.20's.
 # name:code[:bss[:ro[:data[:strings]]]] bytes, worked out with
 # common/tools/profpad.py --ship (the last release's ELF) over this link's objects:
 # change them when one of these objects' code or BSS changes, measured
 # with speed.py
 
 , := ,
-LPAD    := nf:18:0:122 crash:252 ovl:208 bidi:0:252 http:104:100:196 photo:12:246 libc:156:244:252:252 plat_tos:244 \
+LPAD    := nf:18:0:118 crash:252 ovl:208 bidi:0:252 http:104:100:196 photo:12:246 libc:156:244:252:252 plat_tos:244 \
            gem:212 main:62 draw:114:254 popup:54:240 dsp_ovl:0:0:248 sidebar:0:0:0:252 card:128:236 field:110:0:4 \
            accmem:96:252 av:182 aboutbox:204:0:0:4 dd:0:240 offdraw:250:248 click:0:0:246 pic:28 progbar:148 \
-           cpucheck:0:0:254 png:0:0:16:228:166
+           cpucheck:0:0:254 gem_emu:0:0:16:228:166
 ifeq ($(PADS),no)
 LPAD    :=
 endif
