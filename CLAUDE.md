@@ -90,6 +90,10 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
   breakage that stops users working) goes out on its own at once, with only that fix, its notes saying why.
   A fault a user reports is fixed with its rig case and rides the next release unless it is one of those; the
   hub's shared fixes ride it too unless the hub names one as the exception.
+- **A feature ships whole** (decided 6 Dec 2026: fewer releases, the code combined, complete single releases
+  first; guidelines 1.2, AERA-Atari fc654ca): a body of work is never split across releases to get part of it
+  out sooner, and no session proposes such a split. A feature goes out complete, with the fixes made meanwhile,
+  in one release; only a data-loss, security or crash fault still goes out on its own.
 - **Nothing known is left in a queue behind a release** (decided 26 Nov 2026; guidelines 1.2, AERA-Atari bf0b8d5,
   c8429a7): before a candidate goes to the gate, every known fault and pending item of EContact's that can be done
   within a few days is folded into it. The candidate's message to the hub lists what was left out and why, and the
