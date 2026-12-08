@@ -67,7 +67,9 @@ HBSSLOBJ = $(patsubst $(BSSL)/src/%.c,$(OBJDIR)/hbssl/%.o,$(BSSLSRC))
 # TLS.OVL, the family's one file (common/tlsovl, the guidelines 7.4),
 # loaded on a 68020 or better the first time a Direct connection needs
 # it (tls_ovl.c, ovl.c, dsp_ovl.c); an ST never loads it. Copied, never
-# built here
+# built here. TLS060.OVL is its 68060 build (a CT60 or CT63: the 68030
+# build has instructions a 68060 traps), loaded on _CPU 60 without _CF_,
+# tls.ovl where it isn't there; in the standard package only (7.4)
 TLSOVL  := common/tlsovl/tls.ovl
 
 CORE    := util charset conn ovl bidi secret futil ctime xml http vcard carddav abook photo photopack jpegdc pfkeep
@@ -100,7 +102,7 @@ BIN     := binary
 HCP     ?= hcp
 HAVEHCP := $(shell command -v $(HCP) 2>/dev/null)
 
-all: $(BIN)/econtact.acc $(BIN)/econtact.prg $(BIN)/tls.ovl $(BIN)/tlsfb.ovl $(BIN)/pic.ovl $(BIN)/roots.dat $(if $(HAVEHCP),$(BIN)/econtact.hyp)
+all: $(BIN)/econtact.acc $(BIN)/econtact.prg $(BIN)/tls.ovl $(BIN)/tls060.ovl $(BIN)/tlsfb.ovl $(BIN)/pic.ovl $(BIN)/roots.dat $(if $(HAVEHCP),$(BIN)/econtact.hyp)
 
 help: $(BIN)/econtact.hyp
 
@@ -192,6 +194,8 @@ $(addprefix $(PROFDIR)/obj/,$(addsuffix .o,$(PROF_TIMED))): FORCE
 	$(MAKE) --no-print-directory OBJDIR=$(PROFDIR)/obj EXTRA_CFLAGS=-DAES_PROFILE=20 $@
 
 $(BIN)/tls.ovl: $(TLSOVL) | $(BIN)
+	cp $< $@
+$(BIN)/tls060.ovl: common/tlsovl/tls060.ovl | $(BIN)
 	cp $< $@
 
 # TLSFB.OVL: TLS.OVL's ColdFire build, loaded on a FireBee (common/tlsovl)
@@ -468,7 +472,7 @@ $(FBBIN)/econtact.prg: $(FBBIN)/econtact.acc
 # firebee) and TLS.OVL, common's ColdFire build (tlsfb.ovl) under the
 # standard name; no PIC.OVL there (68030 and DSP code: pic_ovl.c never
 # loads it on a FireBee). Every name in lowercase (the guidelines 6.6)
-DIST    := $(BIN)/econtact.acc $(BIN)/econtact.prg $(BIN)/tls.ovl $(BIN)/pic.ovl $(BIN)/cacert.pem $(BIN)/roots.dat \
+DIST    := $(BIN)/econtact.acc $(BIN)/econtact.prg $(BIN)/tls.ovl $(BIN)/tls060.ovl $(BIN)/pic.ovl $(BIN)/cacert.pem $(BIN)/roots.dat \
            $(BIN)/econtact.hyp $(BIN)/econtact.ref
 FBDIST  := $(FBBIN)/econtact.acc $(FBBIN)/econtact.prg $(BIN)/cacert.pem $(BIN)/roots.dat \
            $(BIN)/econtact.hyp $(BIN)/econtact.ref
@@ -488,6 +492,10 @@ dist: all firebee help
 	@if ls dist | grep -q '[A-Z]' || unzip -Z1 dist/econtact-$(VERSION_STR).zip | grep -q '[A-Z]' || \
 	    unzip -Z1 dist/econtact-$(VERSION_STR)-firebee.zip | grep -q '[A-Z]'; then \
 		echo "dist: a name with capitals (the guidelines, 6.6)"; exit 1; fi
+	@unzip -Z1 dist/econtact-$(VERSION_STR).zip | grep -qx tls060.ovl || \
+		{ echo "dist: no tls060.ovl in the standard zip (the guidelines, 7.4)"; exit 1; }
+	@if unzip -Z1 dist/econtact-$(VERSION_STR)-firebee.zip | grep -q tls060; then \
+		echo "dist: tls060.ovl in the FireBee zip (the guidelines, 7.4)"; exit 1; fi
 
 # ---- the core as ColdFire code (the FireBee package, the guidelines 7.4) ----
 # tests/corecheck.c (vcard.c as tests/host/vcdump.c says it, the search,

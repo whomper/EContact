@@ -176,10 +176,12 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
 ## EContact
 
 - **A release** is two zips and nothing loose (the guidelines 7.4; decided 22 Nov 2026):
-  `econtact-x.y.zip` (ST, TT, Falcon: `econtact.acc`, `.prg`, `tls.ovl`, `pic.ovl`, `econtact.hyp` and `.ref`,
-  `cacert.pem`, `roots.dat`, `icons/`) and `econtact-x.y-firebee.zip`, the same names: `make firebee`'s
+  `econtact-x.y.zip` (ST, TT, Falcon: `econtact.acc`, `.prg`, `tls.ovl`, `tls060.ovl`, `pic.ovl`, `econtact.hyp`
+  and `.ref`, `cacert.pem`, `roots.dat`, `icons/`) and `econtact-x.y-firebee.zip`, the same names: `make firebee`'s
   ColdFire `econtact.acc` and `.prg` (common's mkfirebee.py, no LPAD), common's `tlsfb.ovl` as `tls.ovl`, no
-  `pic.ovl` (pic_ovl.c never loads it on a FireBee). release.yml uploads the FireBee zip first and the
+  `pic.ovl` (pic_ovl.c never loads it on a FireBee) and no `tls060.ovl`. `tls060.ovl` is common's 68060 build of
+  TLS.OVL (a CT60 or CT63; decided 8 Dec 2026, the guidelines 7.4), which tls_ovl.c loads on _CPU 60 without _CF_
+  and tls.ovl where it isn't there; `make dist` fails when the standard zip lacks it or the FireBee's has it. release.yml uploads the FireBee zip first and the
   standard one last and checks the API lists them so (every EUpdate up to 2.14 unpacks each zip, the last
   winning). Each package's alert on the other's machine is ui/cpualert.c (its words decided 22 Nov 2026; common's
   cpucheck.c is `main`, ui/main.c's is `app_main`): `tests/hatari/cpu_alert_test.py WORK`. `make core-cf`
