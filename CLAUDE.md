@@ -107,7 +107,10 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
   2. its rigs on the gate's core six (decided 30 Nov 2026; AERA-Atari cf6a516, TEST-MATRIX.md "The regression
      gate's six"), on real TOS images and NVDI (EmuTOS is no evidence for a release), each row named by describe(),
      a row it can't run named with why: the reference configuration, `Falcon-4:16` and `ST:mono` (TOS 1.04; the
-     three speed pairs), `TT:ttmed`, MiNT + XaAES (common/tests/xaaes `--machine tt`), and the accessory's first and
+     three speed pairs), `TT:ttmed`, MiNT + XaAES on a 32-bit screen (decided 8 Dec 2026, AERA-Atari 5ee1613b: common/tests/aranym/run.py,
+     ARAnyM's 68040 with EmuTOS 1.4, FreeMiNT 1.17.0, XaAES and fVDI at 800x600x32, the row's one EmuTOS; also `--depth 16`
+     and `--depth 24`, EContact drawing past 8 planes; in 256 colours the photo's pens 192-254 looked at; the TT stays in
+     row 4, common/tests/xaaes for EContact's own MiNT rigs), and the accessory's first and
      second boot on `ST-2` (acc_room.py included); one boot with NatFeats off folded into one of them. The other
      rows run only when the change touches what they test, the report naming the trigger: the FireBee stand-in
      when the ColdFire build changes; the network paths when network code, the gateway or TLS.OVL changes;
