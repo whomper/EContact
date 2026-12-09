@@ -7,7 +7,7 @@
  *
  *   card-cli DIR carddav NAME URL USER PASS   add a CardDAV account and sync it
  *   card-cli DIR local NAME                   an On My Atari address book
- *   card-cli DIR gateway HOST PORT            go through the Pi gateway
+ *   card-cli DIR gateway HOST PORT            go through the AERA Gateway
  *   card-cli DIR falcon 0|1                   TLS here (CACERT=path for the roots)
  *   card-cli DIR sync [force]
  *   card-cli DIR books

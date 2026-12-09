@@ -4,9 +4,9 @@
  * http.h - HTTP/1.1 for CalDAV and calendar subscriptions.
  *
  * Two ways out, like EMail's:
- *  - through the Raspberry Pi gateway (ecalgate.py): every request goes
- *    to the Pi in plain HTTP, in proxy form ("GET https://host/path"),
- *    and the Pi makes the HTTPS connection. Any Atari can do this.
+ *  - through the AERA Gateway (ecalgate.py): every request goes
+ *    to the Gateway in plain HTTP, in proxy form ("GET https://host/path"),
+ *    and the Gateway makes the HTTPS connection. Any Atari can do this.
  *  - a Direct connection: TLS 1.2 on the Atari itself (TLS.OVL, RSA on the DSP).
  * Plain http:// addresses are reached directly in both modes when no
  * gateway is set.
@@ -32,7 +32,7 @@ void url_resolve(const char *base, const char *ref, char *out, int size);
 typedef struct {
 	int falcon;			/* 1: TLS here; 0: through the gateway */
 	int offline;			/* Work offline: no connections at all */
-	char gate[64];			/* the Pi: host name or address, "" = none */
+	char gate[64];			/* the AERA Gateway: host name or address, "" = none */
 	unsigned short gateport;	/* 8180 by default */
 } HTTPCFG;
 extern HTTPCFG http_cfg;

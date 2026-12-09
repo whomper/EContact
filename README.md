@@ -2,21 +2,23 @@
 
 <img src="docs/icon.png" width="96" align="right" alt="EContact icon: an address card with a tab at the top, a blue portrait of a person on the left and lines of text on the right">
 
-An address book for the Atari ST, STE, TT, Falcon and FireBee, written in C for GEM, that syncs with iCloud and
-other CardDAV servers.
+Every contact you keep, on your Atari. EContact keeps your address book in step with iCloud, Fastmail, Nextcloud
+or any CardDAV server, faces and all, on every Atari from a 1 MB ST to a Falcon, a TT and the FireBee.
 
 **Highlights**
 
-- **Like the Mac's Contacts:** groups on the left, people under a search field, the chosen card on the right
-- **iCloud and CardDAV** (Fastmail, Nextcloud, Radicale...), synced both ways, with their groups
-- **Contacts' photos**, JPEG and PNG, on any screen, in their own colours in 256
-- **The address book of [EMail](https://github.com/whomper/EMail) and [ECal](https://github.com/whomper/ECal):** pick people to write to and to invite, even while EContact isn't loaded
-- **A desk accessory or a program**, with right-click menus, drag and drop and iconify
-- **Every Atari:** ST, STE, TT and Falcon, and the FireBee in a package of its own
-- **Secure:** TLS 1.2 on a TT, Falcon or FireBee, the curves on the Falcon's DSP; the AERA Gateway for an ST or STE
-- **Several contacts at once:** Shift+click, Control+click, Select all
-- **Hebrew** names and notes right to left, the Israeli keyboard on F10
-- **Works offline** from its own copy; vCard import and export
+- **Your contacts, both ways:** add someone on the ST and they are on your phone and computer at their next sync,
+  with iCloud, Fastmail, Nextcloud, Radicale or any CardDAV server; Google's as a vCard import.
+- **Faces on the cards:** their photos, JPEG or PNG, in full colour on a Falcon, still recognisable in black and
+  white on an ST.
+- **The address book of [EMail](https://github.com/whomper/EMail) and [ECal](https://github.com/whomper/ECal):**
+  type a few letters of a name to address a message or invite someone, even when EContact isn't loaded.
+- **Secure on the Atari itself:** a TT, Falcon or FireBee talks HTTPS to the server on its own, the Falcon's DSP
+  doing the heavy maths; an ST goes through the AERA Gateway.
+- **Always at hand:** a desk accessory in every program's Desk menu, or a program of its own.
+- **Laid out like the Mac's Contacts:** groups, people, the chosen card; choose several and send them one email.
+- **Fast on a stock 8 MHz ST:** 600 contacts, a search that answers as you type, never a pause you notice.
+- **Hebrew too:** names and notes right to left, the Israeli keyboard on F10.
 
 ![EContact on a Falcon: the groups on the left, the people sorted by last name, and Maya Carter's card with her colour photo, phones, emails and address](docs/window.png)
 
@@ -27,8 +29,7 @@ ST, STE, TT or Falcon, or `econtact-x.y-firebee.zip` for a FireBee. Both hold th
 
 | File | What it is |
 |---|---|
-| `econtact.acc` | the accessory (the FireBee's made for its ColdFire) |
-| `econtact.prg` | the same, to start from the desktop, with a menu bar |
+| `econtact.acc`, `econtact.prg` | the accessory, and the same as a program with a menu bar |
 | `tls.ovl`, `cacert.pem`, `roots.dat` | a Direct connection on a TT, Falcon or FireBee |
 | `pic.ovl` | a Falcon's photos drawn with its DSP (not in the FireBee's) |
 | `econtact.hyp`, `econtact.ref` | the guide, for the Help key |
@@ -44,15 +45,13 @@ ST, STE, TT or Falcon, or `econtact-x.y-firebee.zip` for a FireBee. Both hold th
 **Needs:** TOS 1.04 to 4.x, EmuTOS, MagiC, MiNT or FireTOS; ST high or medium, TT or Falcon resolution;
 1 MB of RAM for the program, 2 MB for the accessory; STinG or MiNTnet.
 
-The whole setup is in [docs/SETUP.md](docs/SETUP.md), using it in the [user guide](docs/GUIDE.md), how it
-works in [docs/DETAILS.md](docs/DETAILS.md).
+More: [docs/SETUP.md](docs/SETUP.md), the [user guide](docs/GUIDE.md), [docs/DETAILS.md](docs/DETAILS.md).
 
 ## How it reaches the servers
 
 Contacts servers want HTTPS. A TT, Falcon or FireBee does it itself (a Direct connection, `tls.ovl`); an
-ST or STE goes through the [AERA Gateway](https://github.com/whomper/AERA-Gateway#readme), a small service
-on a Raspberry Pi at home shared with ECal and EMail, which talks HTTPS to the server for it. An On My
-Atari address book needs no server at all.
+ST or STE goes through the [AERA Gateway](https://github.com/whomper/AERA-Gateway#readme), a small service at
+home shared with ECal and EMail. An On My Atari address book needs no server.
 
 ## Building
 
@@ -88,4 +87,4 @@ certificates (MPL 2.0), under their own licences.
 
 ---
 
-Part of **AERA** for Atari: [ECal](https://github.com/whomper/ECal) · [EContact](https://github.com/whomper/EContact) · [EMail](https://github.com/whomper/EMail) · [EFTP](https://github.com/whomper/EFTP) · [EHypView](https://github.com/whomper/EHypView) · [ClaudeST](https://github.com/whomper/ClaudeST) · [EWeb](https://github.com/whomper/EWeb) · [EUpdate](https://github.com/whomper/EUpdate) · [EPDF](https://github.com/whomper/EPDF) · 8-bit: [EDOS](https://github.com/whomper/EDOS) · [EFTP_XL](https://github.com/whomper/EFTP_XL) · Gateway: [AERA-Gateway](https://github.com/whomper/AERA-Gateway)
+Part of **AERA** for Atari: [ECal](https://github.com/whomper/ECal) · [EContact](https://github.com/whomper/EContact) · [EMail](https://github.com/whomper/EMail) · [EFTP](https://github.com/whomper/EFTP) · [EHypView](https://github.com/whomper/EHypView) · [ClaudeST](https://github.com/whomper/ClaudeST) · [EWeb](https://github.com/whomper/EWeb) · [EUpdate](https://github.com/whomper/EUpdate) · [EPDF](https://github.com/whomper/EPDF) · [EBackup](https://github.com/whomper/EBackup) · [EPlay](https://github.com/whomper/EPlay) · [EVideo](https://github.com/whomper/EVideo) · 8-bit: [EDOS](https://github.com/whomper/EDOS) · [EFTP_XL](https://github.com/whomper/EFTP_XL) · Gateway: [AERA-Gateway](https://github.com/whomper/AERA-Gateway)

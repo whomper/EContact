@@ -40,7 +40,7 @@ src/          the contacts core, also built on Linux for the tests:
 ui/           the GEM program: main.c, win.c (the window), sidebar.c, list.c,
               card.c, editor.c, dialogs.c, about.c; answer.c: PEOPLE, EMail and ECal
               asking about people; field.c, font.c, draw.c from ECal
-gateway/      the Raspberry Pi gateways (ecalgate.py serves EContact) and aera-gateway, their
+gateway/      the AERA Gateway's gateways (ecalgate.py serves EContact) and aera-gateway, their
               installer: a copy of AERA-Gateway's; change it there, then tools/sync-gateway.sh
 atari/        plat_tos.c: files, folders and time on GEMDOS
 common/       code shared with the other AERA programs (from AERA-Atari): the TOS

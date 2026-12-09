@@ -40,33 +40,13 @@ and black and white): `make icons` makes the files from AERA-Atari's drawing,
    drive's root, say where it is in `FOLDER=`. Start `ECONTACT.PRG` from the folder once and it
    writes it there; or the first time you open the accessory it asks: **Locate...** (pick any file
    in the folder) or **Use C:** (the boot drive), which makes `C:\ECONTACT` for you.
-3. For an ST or STE (or a Falcon or TT without a Direct connection), set up the Gateway on a Raspberry Pi
-   from [AERA-Gateway](https://github.com/whomper/AERA-Gateway)'s own copy, at its latest release
-   (the copy in this repository is for EContact's tests). On the Raspberry Pi:
+3. For an ST or STE (or a Falcon or TT without a Direct connection), set up the AERA Gateway as
+   [AERA-Gateway](https://github.com/whomper/AERA-Gateway)'s own page says, at its latest release
+   (the copy in this repository is for EContact's tests), with its `dav` service, answering your
+   Atari's address (`ATARI_IP`, `192.168.1.x`) alone. ECal uses the same Gateway: if it already
+   works through it, there is nothing more to set up.
 
-   ```
-   sudo apt install -y git                  (Raspberry Pi OS Lite only)
-   git clone https://github.com/whomper/AERA-Gateway
-   cd AERA-Gateway
-   ./update-pi.sh
-   sudo gateway/aera-gateway install dav --allow ATARI_IP
-   ```
-
-   Or the short way (AERA-Gateway 1.8 or later), every gateway in one line (EMail's too with
-   `--mail IMAP SMTP`):
-
-   ```
-   sudo apt install -y git && git clone https://github.com/whomper/AERA-Gateway ~/AERA-Gateway &&
-     ~/AERA-Gateway/update-pi.sh --allow ATARI_IP
-   ```
-
-   `ATARI_IP` is your Atari's address (`192.168.1.x`): the Gateway answers it alone. ECal uses the
-   same Gateway: if it already works through it, there is nothing to do.
-
-   - To update: `cd ~/AERA-Gateway && ./update-pi.sh` (its settings are kept).
-   - To check: `sudo aera-gateway status` (`gateway/aera-gateway status` in the folder).
-   - In EContact: **Settings > Gateway**, **Address:** its address (`PI_IP`),
-     **Port:** 8180.
+   - In EContact: **Settings > Gateway**, **Address:** the Gateway's address, **Port:** 8180.
 4. Reboot, choose **E-Contacts** in the Desk menu, and add your iCloud account with an
    app-specific password, not your Apple ID's own password (see [App passwords](#app-passwords-icloud-fastmail)).
 5. Press **Help** in EContact for the guide (with EHypView or ST-Guide installed as an accessory);

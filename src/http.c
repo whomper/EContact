@@ -2,7 +2,7 @@
  * Copyright (C) 2026 AERA | Erez Yaary */
 /*
  * http.c - an HTTP/1.1 client on conn.c, with one kept-open connection
- * (TLS handshakes cost a Falcon a second or two; the Pi is happy either
+ * (TLS handshakes cost a Falcon a second or two; the Gateway is happy either
  * way).
  */
 #include <stdlib.h>
@@ -219,7 +219,7 @@ void http_kept_host(char *out, int size)
 	out[n] = 0;
 }
 
-/* where a request for u goes: the Pi (proxy form) or the server itself */
+/* where a request for u goes: the AERA Gateway (proxy form) or the server itself */
 static int via_gateway(const URL *u)
 {
 	if (http_cfg.falcon)
@@ -387,7 +387,7 @@ static int exchange(const HTTPREQ *rq, const URL *u, const char *auth, HTTPRESP 
 		sb_printf(&req, "%s %s HTTP/1.1\r\n", rq->method, u->path);
 	/* straight to the server, the answer comes compressed: unpacking costs
 	   the 68030 a fraction of decrypting the bytes it saves. Through the
-	   gateway the Pi unpacks it, and a download to a file stays as it is */
+	   AERA Gateway it unpacks it, and a download to a file stays as it is */
 	sb_printf(&req, "Host: %s\r\nUser-Agent: EContact/%s (Atari ST/TT/Falcon)\r\nAccept-Encoding: %s\r\n", hostport,
 		  app_version, !gw && !rq->sink ? "gzip, deflate" : "identity");
 	conn_log("HTTP", " >> ", req.s, req.len - 2);

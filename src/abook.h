@@ -61,7 +61,7 @@ typedef struct {
 
 typedef struct {
 	short falcon, dsp;	/* Direct connection (FALCON=): TLS here (TLS.OVL), RSA on the DSP */
-	char gate[64];		/* the Raspberry Pi gateway */
+	char gate[64];		/* the AERA Gateway */
 	unsigned short gateport;
 	short log;
 	short font_id, font_pt;
