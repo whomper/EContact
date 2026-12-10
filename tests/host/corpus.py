@@ -154,7 +154,7 @@ def person(r, i, c):
         p.append("NOTE:" + "\\n".join(r.choice(NOTES) for _ in range(r.randint(1, c["note_lines"]))))
     if r.random() < 0.25:
         p.append("CATEGORIES:" + ",".join(sorted(set(r.choice(GROUP_NAMES[:6]) for _ in range(r.randint(1, 2))))))
-    if r.random() < c["photo"]:
+    if r.random() < c["photo"] or fam == LAST[0]:  # the first in the list has one (speed.py's Clr/Home)
         jpg = portrait(r, r.choice(c["sizes"]), r.randint(*c["q"]))
         p.append("PHOTO;ENCODING=b;TYPE=JPEG:" + base64.b64encode(jpg).decode())
     p += ["UID:%s" % uid, "END:VCARD"]

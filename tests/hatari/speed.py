@@ -8,10 +8,13 @@ event calls:
     make OBJDIR=WORK/build BIN=WORK/bin EXTRA_CFLAGS=-DAES_PROFILE=20 \\
         WORK/bin/econtact.prg WORK/bin/econtact.acc
     [FONT=ID,PT] tests/hatari/speed.py WORK [MACHINE...] [--nvdi] [--bin DIR] [--only prg|acc]
+        [--corpus typical|heavy]
 
 On each machine (ST:mono, ST:med and Falcon-4:16 by default; --nvdi runs
 the Falcons under NVDI) with the sample people and their photos and 600
-more: the program started twice (the first time makes the index; the
+more (--corpus: a book of the corpus instead, tests/host/corpus.py, the
+guidelines 1.7: typical, 600 people as a phone holds them, a third with
+photos; heavy, 1,200 with photos and long cards): the program started twice (the first time makes the index; the
 second is timed), then in its window
 - Clr/Home: the first contact, with a photo, its card drawn;
 - Down: the next row;
@@ -80,10 +83,16 @@ def cards(path, n):
                     + "UID:SPEED-%05d\r\nEND:VCARD\r\n" % i)
 
 
+CORPUS = None		# --corpus: a case of tests/host/corpus.py
+
+
 def seed(folder, work):
     os.makedirs(folder, exist_ok=True)
     vcf = os.path.join(work, "people.vcf")
-    cards(vcf, 600)
+    if CORPUS:
+        subprocess.run([sys.executable, os.path.join(ROOT, "tests", "host", "corpus.py"), vcf, CORPUS], check=True)
+    else:
+        cards(vcf, 600)
     for a in (("local", "Contacts"), ("import", "Contacts", SAMPLE), ("import", "Contacts", vcf)):
         subprocess.run([CLI, folder] + list(a), check=True, stdout=subprocess.DEVNULL)
     inf = os.path.join(folder, "econtact.inf")
@@ -507,6 +516,10 @@ def main():
             args.remove(opts[i + 1])
         if a == "--only":
             only = opts[i + 1]
+            args.remove(opts[i + 1])
+        if a == "--corpus":
+            global CORPUS
+            CORPUS = opts[i + 1]
             args.remove(opts[i + 1])
     machines = args[1:] or ["ST:mono", "ST:med", "Falcon-4:16"]
     runs = []
