@@ -1373,9 +1373,12 @@ static int idx_put(OUT *h, const CONTACT *c, const RESOURCE *r)
 	static long cap;
 	IDXENT e;
 	long n = c->bsize + (c->bsize & 1);
-	if (n > cap) {
+	/* n and the 0 after the packed contact: with an even bsize the 0 is
+	   past the n bytes written (a contact of 2 KB or more packed overran
+	   the buffer by a byte, onto the next block's header) */
+	if (n + 1 > cap) {
 		free(buf);
-		cap = n > 2048 ? n : 2048;
+		cap = n + 1 > 2048 ? n + 1 : 2048;
 		if (!(buf = malloc(cap))) {
 			cap = 0;
 			return 0;

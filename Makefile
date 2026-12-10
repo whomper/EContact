@@ -142,14 +142,14 @@ $(BIN)/econtact.prg: $(BIN)/econtact.acc
 # 2.21: against 2.20 (common's gem_emu.c, linked last: png's pads after it;
 # field.c's redraw_touched): all 2,205 outside field.o at 2.20's.
 # 2.22: against 2.21 (common's conn.c, net_tos.c, tls_ovl.c, dialog.c,
-# aboutbox.c, busy.c, text.c, inflate.c): all 2,014 outside them at 2.21's.
+# aboutbox.c, busy.c, text.c, inflate.c; abook.c's idx_put): all 1,811 outside them at 2.21's.
 # name:code[:bss[:ro[:data[:strings]]]] bytes, worked out with
 # common/tools/profpad.py --ship (the last release's ELF) over this link's objects:
 # change them when one of these objects' code or BSS changes, measured
 # with speed.py
 
 , := ,
-LPAD    := nf:18:0:110 crash:252 conn:166:248 ovl:208 bidi:0:252 http:104:100:196 photo:12:246 \
+LPAD    := nf:18:0:110 crash:252 conn:166:248 ovl:208 bidi:0:252 http:104:100:196 abook:254 photo:12:246 \
            libc:156:244:252:252 net_tos:226 tls_ovl:96 bigbuf:0:0:252 main:62 draw:114:254 popup:54:240 \
            panebar:226 dsp_ovl:0:0:248 sidebar:0:0:0:252 card:128:236 field:236:0:4 accmem:96:252 av:182 \
            aboutbox:84:0:0:2 dd:0:236 busy:236 text:160:252:0:254 offdraw:250:248 click:0:0:246 pic:28 \
