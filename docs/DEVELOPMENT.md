@@ -60,6 +60,19 @@ in daily use there. The emulated machines add what nobody here owns: the ST, STE
 and MiNT with XaAES on a graphics card's screen in ARAnyM (the regression gate's row 5). Those machines are tested
 in emulation only; a report from one of them is named as a user's report.
 
+The rigs and the speed pairs open address books made to match real ones (the guidelines 1.7), made by
+`tests/host/corpus.py OUT.vcf CASE`, the same file every time; nothing in them is anyone's:
+
+| Case | What it is | What it exercises |
+|---|---|---|
+| `typical` | 600 people as a phone's book holds them: a third with a photo (300 x 300 JPEGs), one to three phones and emails with Apple's labels, addresses, companies, birthdays, notes, a tenth in Hebrew, categories, 6 group cards of 5 to 40 members | the start and the index, the list, the search, the card with its photo, the groups, CONTACTS.TXT |
+| `heavy` | 1,200 people, seven in ten with a photo up to 640 x 640 (some 80 KB), up to five phones, four emails and three addresses, notes of several lines, 20 group cards of up to 150 members | memory, the index's big records (a contact packed to 2 KB and more: 2.22's fault), the photos' decoding and cache, long cards |
+| `sample.vcf` | the 21 sample people, eight with drawn portraits (`tests/hatari/add_sample_photos.py`), and two groups | the screenshots and the rigs' fixed positions |
+
+`make itest` imports both and reads them again; the speed rig times the typical book on every machine and the
+heavy one on the Falcons (`speed.py --corpus`). The people, addresses and numbers are made up (example.com, 555),
+the portraits drawn by the generator.
+
 ```
 make test       # the core: vCards from iCloud, 4.0, 2.1, labels, birthdays,
                 # groups, writing back without losing anything, the parsed

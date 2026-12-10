@@ -713,5 +713,19 @@ if [ "$np" = 600 ] && [ "$nu" = 600 ] && [ "$ng" = 2 ] && [ "$size" -gt 16384 ];
   ok "every address once and both groups ($size bytes)"; else bad "the bigger book's file: $R"; fi
 if [ ! -e "$B/contacts.tmp" ]; then ok "CONTACTS.TMP put in its place"; else bad "CONTACTS.TMP left"; fi
 
+# the corpus (the guidelines 1.7; tests/host/corpus.py, docs/DEVELOPMENT.md): books made to match real
+# ones, imported and read again from the index; the heavy one's contacts of 2 KB and more packed once
+# overran idx_put's buffer by a byte (2.22)
+for case in typical heavy; do
+  C=$W/corpus-$case
+  python3 tests/host/corpus.py "$W/$case.vcf" $case
+  "$CLI" "$C" local Contacts >/dev/null
+  n=$("$CLI" "$C" import Contacts "$W/$case.vcf" 2>&1 | tail -1)
+  want=$([ $case = typical ] && echo 606 || echo 1220)
+  if [ "$n" = "$want imported" ]; then ok "the $case corpus imported ($n)"; else bad "the $case corpus: $n"; fi
+  l=$("$CLI" "$C" list 2>&1 | wc -l)
+  if [ "$l" -ge $((want - 30)) ]; then ok "the $case corpus read again ($l lines)"; else bad "the $case corpus read again: $l"; fi
+done
+
 if [ "$fails" -gt 0 ]; then echo "$fails failed"; exit 1; fi
 echo "all passed"
