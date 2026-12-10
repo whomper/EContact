@@ -29,8 +29,8 @@ EContact is in maintenance mode while EWeb, EPDF and EPlay go to 1.0 (AERA-Atari
   Its notes say why.
 - Work on `main` that isn't released stays unreleased.
 - The UI alignment (the mode lifted for it on 10 Nov 2026) is released: 2.0 and 2.1 (11 Nov 2026); the mode is back
-  since then. What is left of docs/UI-BACKLOG.md (Settings' other three choices as radio buttons, waiting on the owner's
-  words) rides a release made anyway.
+  since then. docs/UI-BACKLOG.md is done: Settings' other three choices were settled on 12 Nov 2026 (the Hebrew in
+  font setting removed, 2.4; Refresh all and Once at start radio buttons with the short words, 2.9).
 - Testing takes the reference configuration (decided 10 Nov 2026; AERA-Atari 148df17, standards/TEST-MATRIX.md): `Falcon-4:256` with `AERA_WITH_NVDI=1` (machines.ERZ_MACHINE, erz_env()) replaces the main Falcon run of gui, quiet_start, card_scroll and speed.py (Falcon-4:16 and Falcon:16); the other Falcon runs of the same functions go. The hub's set per candidate: a paired speed run on the reference configuration, ST-1:mono, one TT + MiNT + XaAES run. A speed row slower than the last release goes to the owner (through the hub) before anyone profiles or fixes it (decided 11 Nov 2026).
 - **No accessory on a 1 MB machine** (the guidelines 2.1, decided 26 Nov 2026; common's acc_small_machine, under 2 MB
   of ST RAM by phystop): ui/main.c small_machine(), right after menu_register, takes no heap and reads, loads or
