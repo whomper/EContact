@@ -13,7 +13,7 @@ HTTP, lets card-cli make the account and its cache first; the INF then
 points at the HTTPS one. ECONTACT.PRG starts twice on the Falcon (TT RAM,
 the DSP: machines.py), refreshing as its window opens:
 
-- the first time: TLS.OVL loaded ("TLS.OVL 1.0 loaded" in the log); a
+- the first time: TLS.OVL loaded ("TLS.OVL 1.25 loaded from tls.ovl", tls060.ovl on a CT63, in the log); a
   card new on the server comes over TLS 1.2, the key
   exchange and the root's ECDSA signature on the DSP, ROOTS.DAT given
   CACERT.PEM's date in place (PF_UPDATE), SIGS.DAT written;
@@ -201,6 +201,7 @@ def main():
         open(os.path.join(hd, "econtact.inf"), "wb").write(inf)
         shutil.copy(os.path.join(ROOT, "binary", "econtact.prg"), folder)
         shutil.copy(os.path.join(ROOT, "binary", "tls.ovl"), folder)     # beside CACERT.PEM (7.4)
+        shutil.copy(os.path.join(ROOT, "binary", "tls060.ovl"), folder)  # a 68060's (a CT63: 7.4)
         picovl = os.path.exists(os.path.join(ROOT, "binary", "pic.ovl"))
         if picovl:
             shutil.copy(os.path.join(ROOT, "binary", "pic.ovl"), folder)
@@ -231,6 +232,7 @@ def main():
             fourth, _ = run("4-photo-then-sync", "", until=("",), then=sync_after)
             open(os.path.join(hd, "econtact.inf"), "wb").write(inf4)
         os.remove(os.path.join(folder, "tls.ovl"))
+        os.remove(os.path.join(folder, "tls060.ovl"))
         third, took3 = run("3-no-tls-ovl", "tls.ovl", ("is missing",))
     finally:
         for p in procs:
@@ -245,7 +247,10 @@ def main():
     for f in os.listdir(os.path.join(folder, "cache")):
         if f.endswith(".dat"):
             cache += open(os.path.join(folder, "cache", f), "rb").read().decode("utf-8", "replace")
-    check("TLS.OVL loaded", re.search(r"TLS.OVL \d+\.\d+ loaded, \d+ KB", first) is not None)
+    # common's tls_ovl.c names the file: tls060.ovl on a 68060 without _CF_ (a CT63), tls.ovl elsewhere (7.4)
+    ovl = "tls060.ovl" if machine.startswith("CT63") else "tls.ovl"
+    check("TLS.OVL loaded from " + ovl, re.search(r"TLS.OVL \d+\.\d+ loaded from %s, \d+ KB" % re.escape(ovl),
+                                                    first) is not None)
     check("TLS 1.2 on the Falcon, with ECDHE and ECDSA", re.search(r"secure: TLS 1\.2, ECDHE?-ECDSA", first) is not None)
     check("the card new on the server came over it", "OverTLS" in cache)
     if dsp:
