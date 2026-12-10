@@ -55,6 +55,11 @@ docs/         the user guide (GUIDE.md, the source of ECONTACT.HYP), INTEGRATION
 
 ## Tests
 
+EContact is tested on a real Falcon (TOS 4.04, NVDI, an accelerated 68030) before and after each release, and is
+in daily use there. The emulated machines add what nobody here owns: the ST, STE, TT, FireBee and 68060 in Hatari,
+and MiNT with XaAES on a graphics card's screen in ARAnyM (the regression gate's row 5). Those machines are tested
+in emulation only; a report from one of them is named as a user's report.
+
 ```
 make test       # the core: vCards from iCloud, 4.0, 2.1, labels, birthdays,
                 # groups, writing back without losing anything, the parsed
@@ -148,6 +153,12 @@ settings, and the TOS: EmuTOS 1.4, fetched and checked once, or real TOS images 
 `~/.aera/tos` has them. `quiet_sync.py`, `stop_test.py` and `falcon_tls.py` reach the network
 through its FAKESTNG and serial bridge (common/tools/fakesting). MACHINE is the Falcon in 16
 colours for `falcon_tls.py` too.
+
+The showcase pictures (the README's window.png, and edit.png and st-mono.png in DETAILS.md; the guidelines 1.5) and
+the guide's are taken by `tests/hatari/docs_shots.py WORK --update`, on the reference configuration (Falcon-4:256
+under NVDI, 640x480, a palette PNG, no pointer) and ST:mono. Everything in them is made for them: the people,
+addresses and notes of `tests/hatari/sample.vcf` are made up, and their portraits are drawn by
+`tests/hatari/add_sample_photos.py`.
 
 ## Licence
 

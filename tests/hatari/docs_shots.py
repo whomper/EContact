@@ -6,10 +6,13 @@ sample contacts (tests/hatari/sample.vcf, made-up people):
 
     tests/hatari/docs_shots.py WORK [--memory] [--falcon M] [--st M] [--update]
 
-On the family's machines (common/tools/machines.py): the Falcon at 640x480
-in 256 colours, where the photos look their best (decided 28 Oct 2026: every
-app picture in 256 colours; --falcon names another) and the ST in mono
-(--st: st-mono.png, there to show it).
+On the family's machines (common/tools/machines.py): the showcase pictures
+(the guidelines 1.5, decided 10 Dec 2026) on the reference configuration,
+Falcon-4:256 under NVDI at 640x480, the window, a card with its round photo
+beside the list, with no pointer (the screen taken twice, the pointer in
+two places, each taking the other's pixels where it was), every picture
+kept as a palette PNG of the screen's own colours (--falcon names another
+machine); and the ST in mono (--st: st-mono.png, there to show it).
 
 --memory takes memory-full: ECONTACT.ACC on a 1 MB ST (ST-1 in mono)
 with 1,000 contacts, more than fit, and the alert that says so.
@@ -29,6 +32,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(__file__))
 from rig import Rig, K, SCAN  # noqa: E402
+import machines  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 BIN = os.path.join(ROOT, "binary")
@@ -119,11 +123,44 @@ def memory_full(work, machine):
     return os.path.join(work, "shots")
 
 
+def palette(path):
+    """the picture as a palette PNG of the screen's own colours (1.5)"""
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    cols = im.getcolors(256)
+    if cols is None:
+        raise RuntimeError("%s: more than 256 colours" % path)
+    im.quantize(colors=len(cols), method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.NONE).save(path, optimize=True)
+    q = Image.open(path).convert("RGB")
+    if list(q.getdata()) != list(im.getdata()):
+        raise RuntimeError("%s: the palette changed a colour" % path)
+
+
+def clean_shot(r, name, a=(630, 470), b=(10, 470)):
+    """NAME with no pointer: taken with the pointer at A and at B, each
+    taking the other's pixels around where its pointer was"""
+    from PIL import Image
+    r.move(*a)
+    time.sleep(1)
+    pa = r.shot(name + "-a")
+    r.move(*b)
+    time.sleep(1)
+    pb = r.shot(name + "-b")
+    ia, ib = Image.open(pa).convert("RGB"), Image.open(pb).convert("RGB")
+    box = (max(a[0] - 20, 0), max(a[1] - 24, 0), a[0] + 24, a[1] + 28)
+    ia.paste(ib.crop(box), box[:2])
+    out = os.path.join(os.path.dirname(pa), name + ".png")
+    ia.save(out)
+    os.remove(pa)
+    os.remove(pb)
+    return out
+
+
 def falcon_shots(r):
     time.sleep(4)                        # the first card's photo
     r.click(200, 204)                    # Maya Carter
     time.sleep(5)                        # her photo, decoded the first time
-    r.shot("window")
+    clean_shot(r, "window")
     r.ctrl("e")
     time.sleep(2)
     r.shot("edit")
@@ -164,11 +201,13 @@ def st_shots(r):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("work")
-    ap.add_argument("--falcon", default="Falcon:256")
+    ap.add_argument("--falcon", default=machines.ERZ_MACHINE)
     ap.add_argument("--st", default="ST:mono")
     ap.add_argument("--memory", action="store_true", help="memory-full, on ST-1")
     ap.add_argument("--update", action="store_true", help="copy them into docs/")
     a = ap.parse_args()
+    if a.falcon == machines.ERZ_MACHINE:
+        os.environ.update(machines.erz_env())     # under NVDI, the reference configuration
     dirs = [program(os.path.join(a.work, "falcon"), a.falcon, falcon_shots),
             program(os.path.join(a.work, "st"), a.st, st_shots)]
     if a.memory:
@@ -177,6 +216,7 @@ def main():
         for f in sorted(os.listdir(d)):
             if not f.endswith(".png") or f.startswith("grab"):
                 continue
+            palette(os.path.join(d, f))
             print(os.path.join(d, f))
             if a.update:
                 shutil.copy(os.path.join(d, f), os.path.join(ROOT, "docs", f))

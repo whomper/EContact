@@ -77,7 +77,9 @@ The full list: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#source).
 
 ## Tests
 
-`make test` runs the core's tests; the rest (CardDAV, fuzzing, the Hatari rigs) is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#tests).
+EContact is tested on a real Falcon and in daily use there, and on the family's emulated machines: the ST, TT,
+FireBee and 68060, and MiNT on a graphics card. `make test` runs the core's tests; the rest (CardDAV, fuzzing, the
+emulated machines' rigs, the address books they open) is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#tests).
 
 ## Licence
 
