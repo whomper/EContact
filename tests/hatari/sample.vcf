@@ -215,12 +215,12 @@ N:Carter;Maya;;;
 FN:Maya Carter
 ORG:Pixel Press;
 TITLE:Editor
-EMAIL;TYPE=INTERNET;TYPE=WORK:maya@pixelpress.example
+EMAIL;TYPE=INTERNET;TYPE=WORK:maya@pixel.example
 EMAIL;TYPE=INTERNET;TYPE=HOME:maya.carter@example.com
 TEL;TYPE=CELL;TYPE=VOICE:+1 212 555 0103
 TEL;TYPE=WORK;TYPE=VOICE:+1 212 555 0199
 item1.ADR;TYPE=HOME:;;24 Hudson Street;New York;NY;10013;United States
-item2.URL:https://pixelpress.example/maya
+item2.URL:https://pixel.example
 item2.X-ABLabel:_$!<HomePage>!$_
 BDAY;VALUE=date:1988-11-02
 NOTE:Wants a review copy of the Falcon book.
