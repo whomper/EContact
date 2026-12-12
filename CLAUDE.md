@@ -175,6 +175,10 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
 - Analysis or findings: the information, your assessment, and what he
   should do. Nothing more. (Messages to the hub stay complete, with the
   evidence.)
+- **Messages to the owner** (decided 12 Dec 2026; the guidelines' "Messages to the owner"): only when a
+  milestone is reached (a release out, a phase done, a body of work finished), an analysis has reached its
+  conclusion, or the owner has a decision to make. No intermediate steps or progress logs; work between
+  milestones goes to the hub.
 
 ## EContact
 
