@@ -9,8 +9,10 @@ alone, with EMail and ECal finding the people in it.
 EContact is a desk accessory: TOS loads it at boot from the root of the
 boot drive, and it waits in the Desk menu as **E-Contacts** until you
 choose it. It needs TOS 1.04 or later (EmuTOS, MagiC and MiNT too), 2 MB
-of memory or more (ECONTACT.PRG runs on 1 MB), and STinG or MiNTnet for
-the network.
+of memory or more, and STinG or MiNTnet for the network. On a 1 MB ST use
+`ECONTACT.PRG`, which runs there: the accessory takes nothing on a 1 MB
+machine, and choosing it in the Desk menu says "EContact needs an Atari
+with 2 MB or more. Remove ECONTACT.ACC from the boot drive."
 
 **With STinG, set the Delay in STING.CPX to suit the machine:** 10 on a
 Falcon or TT, 25 to 50 on an ST, as STinG's manual says. STinG looks at
@@ -32,6 +34,7 @@ before it is done, it reads the rest at once.
 | Your Atari        | Copy to the root | Connects                        |
 |-------------------|------------------|---------------------------------|
 | Falcon, TT        | `ECONTACT.ACC`   | by itself (a Direct connection, with `TLS.OVL` in the folder) or through the Gateway |
+| CT60, CT63 (68060)| `ECONTACT.ACC`   | by itself (with `TLS060.OVL`, made for the 68060, in the folder) or through the Gateway |
 | ST, STE, Mega ST  | `ECONTACT.ACC`   | through the Gateway |
 | FireBee           | `ECONTACT.ACC` from the FireBee package | by itself (its own `TLS.OVL`) or through the Gateway |
 
@@ -60,8 +63,10 @@ C:\ECONTACT\              EContact's folder (any folder will do):
     ECONTACT.FNT          which GDOS fonts are fixed-width (made by Font...)
     TLS.OVL               a Direct connection: the TLS, loaded when it is used (copy it here;
                           the FireBee package has its own, built for the ColdFire)
-    PIC.OVL               a Falcon's photos on its DSP, loaded on a TT or Falcon (copy it here;
-                          not in the FireBee package)
+    TLS060.OVL            the same for a 68060 (a CT60 or CT63), loaded there in place of
+                          TLS.OVL (copy it here; not in the FireBee package)
+    PIC.OVL               the photos made faster, on a Falcon's DSP too; loaded on a TT,
+                          Falcon or 68060 (copy it here; not in the FireBee package)
     CACERT.PEM            a Direct connection: root certificates (copy them here)
     ROOTS.DAT             a Direct connection: the same, decoded ahead of time
     SEED.DAT              a Direct connection: randomness kept for the next start
@@ -108,24 +113,16 @@ for a photo shown and a sync, and writes that to ECONTACT.INF (`MEMKB=`)
 for the next start. 200 contacts take about 200 KB. The first start,
 before it has measured, takes 1.5 MB on a Falcon or TT (4 MB from TT/Fast
 RAM where there is some; 150 KB more with a Direct connection on, for
-`TLS.OVL`) and 2 MB on an ST, at most half of what's free,
-or a quarter where 1 MB or more is free: about 250 KB on a 1 MB ST (some
-490 contacts), 375 KB on 2 MB (750), 850 KB on 4 MB (1,700), and up to
-half of what's free at the next start when the contacts need it (1.8 MB
-on 4 MB: 3,700). `HEAPKB=` in ECONTACT.INF sets an amount of your own, in
+`TLS.OVL`) and 2 MB on an ST, at most a quarter of what's free: about
+375 KB on 2 MB (750 contacts), 850 KB on 4 MB (1,700), and up to half of
+what's free at the next start when the contacts need it (1.8 MB on 4 MB:
+3,700). `HEAPKB=` in ECONTACT.INF sets an amount of your own, in
 kilobytes (`ECONTACT.PRG` takes what it needs from all that is free). If
 contacts don't fit, the window says how many aren't shown, and EContact
 takes more the next time the Atari starts.
 
-**With EMail on a 1 MB ST.** The accessory and its memory keep about
-650 KB of a 1 MB ST for as long as the Atari runs, which leaves EMail too
-little to start. On 1 MB, use `ECONTACT.PRG` with EMail instead of the
-accessory (take `ECONTACT.ACC` out of the boot drive's root); EMail
-beside the accessory needs 2 MB or more.
-
-**With ECal on a 1 MB ST.** `ECONTACT.ACC` or ECal's accessory, not
-both: together they leave TOS no memory and the ST stops at boot. Run
-the other as a program.
+**On a 1 MB ST** the accessory doesn't run (see Installing): use
+`ECONTACT.PRG`, beside EMail or ECal as you like.
 
 ![Contacts that don't fit](memory-full.png)
 
@@ -261,7 +258,12 @@ address book (File > **Import vCards...**).
   in EMail (a double-click writes at once). **mail** under the name writes
   to the person (asking which address when there are several). A card
   longer than the window scrolls with the window's own slider and
-  arrows, at its right edge.
+  arrows, at its right edge: a click on an arrow is one line, a click
+  above or below the slider one page.
+- **Clicks**: a row of the list or on the left is chosen as you press,
+  and the window's buttons (the toolbar's, **+**, **Edit**, **mail**)
+  are drawn pressed and act when you let go over them; let go elsewhere
+  and nothing is done.
 - **At the bottom of the card**: **+** for a new contact and **Edit**.
 - The info line says how many contacts are shown and when they were last
   updated.
@@ -291,7 +293,8 @@ link are small. The first time a card with a photo is shown, the photo is
 fetched and decoded (the busy bee and "Getting the photo..."; a second or
 two on a Falcon, about four seconds on an 8 MHz ST, and the time to
 download it) and kept in `CACHE\PHOTOS.PAK`; after that it shows at once,
-offline too.
+offline too. A click or a key meanwhile stops it, as Esc does, and is
+done at once; the photo is fetched again when the card is next shown.
 
 To have them all, choose **Sync contact photos...** in the menu (the
 button at the right of the toolbar). A box shows who is being done, how
@@ -305,19 +308,28 @@ or a 4 MB Falcon with NVDI and other accessories) the accessory keeps its
 memory for the contacts and doesn't sync photos; `ECONTACT.PRG` can, and
 each photo still comes when its contact is opened.
 
+When it ends with EContact's window behind another program's (under MiNT
+with BGEM.NG), it says so in a notification, whose **Show** brings the
+window to the front; elsewhere an alert says it.
+
 ![Sync contact photos](photo-sync.png)
 
 When someone's photo changes on another device, EContact sees it after the
 next refresh and decodes the new one; a photo taken off a card goes, and
 so do the pictures of deleted contacts.
 
-On a Falcon or TT in 16 or 256 colours the photo is dithered to the
-screen's colours; on an ST it is black and white. Settings > General >
+On a Falcon or TT in 16 colours the photo is dithered to the screen's
+colours; on an ST it is black and white. In 256 colours, while
+EContact's window is in front, the photo shown takes 63 colours of its
+own (the screen's pens 192 to 254), so it looks as it should; they go
+back to the other programs when the window goes behind another, closes
+or EContact quits. Settings > General >
 **Show contacts' photos** turns them off (the initials show instead).
 EContact shows JPEG photos of every kind (baseline and progressive,
-CMYK too), which is what iPhones, Macs and most other places write. A
-photo it can't show (a PNG, an iPhone's HEIC, a damaged one) keeps the
-initials, and the status line says why when the card is opened. At the
+CMYK too), which is what iPhones, Macs and most other places write, and
+PNG photos. A photo it can't show (an iPhone's HEIC, a kind of PNG it
+can't read, a damaged one) keeps the initials, and the status line says
+why when the card is opened. At the
 end of Sync contact photos an alert says how many weren't made and the
 main reasons; with **Write a log** on, ECONTACT.LOG has a line for each
 one (its name and why) and a summary.
@@ -355,7 +367,8 @@ Shift+Clr/Home) go to the start and the end.
 As in EFTP's and EMail's lists, a click chooses one contact,
 **Shift+click** adds another (or takes one out again), **Control+click**
 chooses everyone from the one chosen to the one clicked, and **^A**
-(the menu > Select all) everyone the list shows. The card says how many
+everyone the list shows (in `ECONTACT.PRG` also Contact > **Select
+all**). The card says how many
 are chosen. Then:
 
 - **Delete** (the key, or the menu): all of them, after one question;
@@ -433,10 +446,14 @@ The log (`ECONTACT.LOG`) is turned on and off in the Options menu:
 **Write a log**.
 
 Settings opens with Options > **Settings...** (^,), or from the menu in
-the accessory. The Options menu also has **Work offline** (no
-connections at all: everything shown comes from the copy on disk; a
-server's address book can't be changed until you're online again) and
-**Font...**; Help has **Keys...**, and the EContact menu **About**.
+the accessory. The Options menu also has **Add account...**, **Font...**,
+**Work offline** (no connections at all: everything shown comes from the
+copy on disk; a server's address book can't be changed until you're
+online again), **Direct connection** (the same as in Settings > Gateway)
+and **Write a log**, each ticked while it is on; Help has **EContact
+help** (the Help key) and **Keys...**, and the EContact menu **About
+EContact...**. The accessory's menu (the button at the top right) has
+the same commands.
 
 **Font...** is the family's font dialog: the font families on the left,
 the chosen one's styles and sizes beside them, what kind of font it is,
