@@ -110,8 +110,10 @@ static void photo_slice(void)
 		if (!photo_image_step(dz_more))
 			return;
 		cur_stage = 2;
-		if (!dz_more())
-			return;
+		/* the drawing a turn of its own: in 256 colours under NVDI
+		   (the reference configuration) it is some 220 ms, and after
+		   the pens' last slice in the same turn it was 265-300 */
+		return;
 	}
 	cur_ready = 1;
 	win_redraw(&r_avatar);

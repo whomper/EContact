@@ -216,7 +216,8 @@ def profile_stop(r, d):
     if not getattr(r, "symbols", False):
         r.cmd("hatari-debug", "symbols", os.path.join(d, "symbols.txt"), "TEXT")
         r.symbols = True
-    r.cmd("hatari-debug", "b", "pc", "=", "prof_turn_end", ":once")
+    t = os.environ.get("PROF_TURNS")
+    r.cmd("hatari-debug", "b", "pc", "=", "prof_turn_end", *([":" + t, ":once"] if t else [":once"]))
     r.proc.stdin.write(b"profile save %s\nc\n" % os.path.join(d, "prof-%02d.txt" % NPROF[0]).encode())
     r.proc.stdin.flush()
     time.sleep(0.3)
@@ -252,7 +253,7 @@ def prg_actions(r, con, run, d):
         if park:		# (not with the button held: a drag)
             r.move(w - 20, h - 4)
             time.sleep(0.5)
-        prof = PROFILE and prof
+        prof = PROFILE and prof and name == os.environ.get("PROF_ONLY", name)
         if prof:
             profiled(r, con, d, name, fn)
         else:
@@ -306,7 +307,7 @@ def prg_actions(r, con, run, d):
         def press(x, y, name):
             r.move(x, y)
             time.sleep(1.5)
-            if PROFILE:
+            if PROFILE and not os.environ.get("PROF_ONLY"):
                 profiled(r, con, d, name, r.click)
             else:
                 con.mark()
@@ -320,7 +321,7 @@ def prg_actions(r, con, run, d):
                 y = (t[2] if t else t0[2]) + 6
             press(bx, y, name)
             settle(r)
-            if PROFILE:
+            if PROFILE and not os.environ.get("PROF_ONLY"):
                 profile_report(r, con, d, name)
             gaps, _ = con.since()
             run.add(name, limit, gaps)

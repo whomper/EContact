@@ -1373,12 +1373,15 @@ static int idx_put(OUT *h, const CONTACT *c, const RESOURCE *r)
 	static long cap;
 	IDXENT e;
 	long n = c->bsize + (c->bsize & 1);
-	/* n and the 0 after the packed contact: with an even bsize the 0 is
-	   past the n bytes written (a contact of 2 KB or more packed overran
-	   the buffer by a byte, onto the next block's header) */
-	if (n + 1 > cap) {
+	/* the room in 2 KB steps, always more than n; the 0 only as an odd
+	   bsize's pad byte, the last of the n written (written after every
+	   packed contact, with an even bsize it was past them: a contact of
+	   2 KB or more overran the buffer by a byte, onto the next block's
+	   header). As long as 2.21's code, so what follows it in abook.o
+	   keeps its place (contact_matches: the search on a 68030) */
+	if (n >= cap) {
 		free(buf);
-		cap = n + 1 > 2048 ? n + 1 : 2048;
+		cap = (n + 2048) & ~2047L;
 		if (!(buf = malloc(cap))) {
 			cap = 0;
 			return 0;
@@ -1386,7 +1389,8 @@ static int idx_put(OUT *h, const CONTACT *c, const RESOURCE *r)
 	}
 	if (!vcard_pack(c, buf))
 		return 1;		/* not kept: parsed next time */
-	buf[c->bsize] = 0;
+	if (c->bsize & 1)
+		buf[c->bsize] = 0;
 	memset(&e, 0, sizeof(e));
 	e.th = r->th;
 	e.tlen = r->len;
