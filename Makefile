@@ -144,17 +144,21 @@ $(BIN)/econtact.prg: $(BIN)/econtact.acc
 # 2.22: against 2.21 (common's conn.c, net_tos.c, tls_ovl.c, dialog.c,
 # aboutbox.c, busy.c, text.c, inflate.c; card.c's photo_slice): all 1,958 outside them at
 # 2.21's (abook.c's idx_put fixed at 2.21's length: contact_matches where it was).
+# 2.23: against 2.22 (common at c02e121: aboutbox.c, alert.c, charset.c, crash.c,
+# dialog.c, futil.c, net_tos.c, pic.c, pic_ovl.c, png.c, popup.c, progbar.c, sting.c,
+# text.c, tls_ovl.c, tos.c; version.c): all 1,907 outside them at 2.22's.
 # name:code[:bss[:ro[:data[:strings]]]] bytes, worked out with
 # common/tools/profpad.py --ship (the last release's ELF) over this link's objects:
 # change them when one of these objects' code or BSS changes, measured
 # with speed.py
 
 , := ,
-LPAD    := nf:18:0:110 crash:252 conn:166:248 ovl:208 bidi:0:252 http:104:100:196 photo:12:246 \
-           libc:156:244:252:252 net_tos:226 tls_ovl:96 bigbuf:0:0:252 main:62 draw:114:254 popup:54:240 \
-           panebar:226 dsp_ovl:0:0:248 sidebar:0:0:0:252 card:138:236 field:236:0:4 accmem:96:252 av:182 \
-           aboutbox:84:0:0:2 dd:0:236 busy:236 text:160:252:0:254 offdraw:250:248 click:0:0:246 pic:28 \
-           progbar:148 inflate:160:0:254 gem_emu:0:0:16:228:96
+LPAD    := nf:18:0:110 crash:24 charset:192:212 conn:166:248 ovl:208 bidi:0:252 futil:234 xml:0:252 \
+           http:104:100:196 photo:12:246 tos:210:230 sting:140:0:252:250 pic_ovl:84 bigbuf:0:0:252 \
+           main:62 popup:136:238 panebar:226 dsp_ovl:0:0:248 sidebar:0:0:0:252 card:138:236 \
+           field:236:0:4 accmem:96:252 av:182 aboutbox:218:0:0:2 dd:0:232 busy:236 text:0:252:0:254 \
+           offdraw:250:248 click:0:0:246 pic:28 progbar:46:248 version:0:0:255 png:160 \
+           gem_emu:0:0:12:228:62
 ifeq ($(PADS),no)
 LPAD    :=
 endif
