@@ -174,4 +174,16 @@ void text_fx(short h, short x, short y, const char *s, long n, short fx, short c
    writing mode MD_REPLACE */
 void text_bold_strike(short h, short x, short y, const char *s, long n);
 
+/* 1 where vro_cpyfm S_OR_D of a box onto itself a pixel to the right
+   (text_fx's bold) draws a text's last letter dotted when it ends inside
+   a 16-pixel word: TOS 3.06's own VDI on a TT, not EmuTOS, not NVDI.
+   text_fx strikes the text again there instead (text_bold_strike) */
+int text_self_or_bad(void);
+
+/* the system font's form for a cell this high (8 or 16): row r of
+   character c at [r * 256 + c], while text_plain_state() is 1; else 0.
+   An app's own raster copy of letters in two pens (vrt_cpyfm, MD_REPLACE:
+   the letters and their ground each pixel once; statbar.c) */
+const unsigned char *text_sys_form(short height);
+
 #endif
