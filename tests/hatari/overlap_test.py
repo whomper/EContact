@@ -18,7 +18,8 @@ Then WINBOX.PRG (common/tests/xaaes, make there: a window of pen 3's
 green, drawn only through its own rectangle list) opens over the list
 where the menu was and moves 40 pixels left four times, 4 s apart, so
 EContact draws again what it leaves. In every screenshot WINBOX's work
-area must be wholly green.
+area must be whole (at least 190 x 190) and wholly green: 2.22 drew over
+all but its left 31 columns.
 
 Needs make base in common/tests/xaaes, and MyAES's 68020 folder from its
 release zip (myaes.lutece.net) in AERA_MYAES (run.py's default
@@ -124,7 +125,11 @@ def main():
         if b is None:
             continue
         seen += 1
-        check("%s: WINBOX at %s wholly green (%d other pixels)" % (n, b[0], b[1]), b[1] == 0)
+        w, h = b[0][2] - b[0][0], b[0][3] - b[0][1]
+        # (the work area of its 200 x 220 window is some 198 x 197 under MyAES: a part
+        # covered by EContact's drawing makes the green box smaller, 31 wide with 2.22)
+        check("%s: WINBOX at %s whole (%d x %d) and wholly green (%d other pixels)" % (n, b[0], w, h, b[1]),
+              b[1] == 0 and w >= 190 and h >= 190)
     check("WINBOX seen in its five screenshots", seen == 5)
 
 
