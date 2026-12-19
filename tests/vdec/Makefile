@@ -49,9 +49,15 @@ FREE := -O2 -fomit-frame-pointer -ffreestanding -fno-builtin -fno-pic -fno-pie -
         -I$(C)/atari/include -I$(C)/atari -I$(C)/src -I$(C)/tests/sbuf/stub
 $(foreach n,$(NAMES),$(eval $(call one,$(n))))
 
-all: $(B)/test_host $(addsuffix /test_ovl,$(addprefix $(B)/,$(NAMES)))
+# h264chroma.c's 8-wide put and avg against the four-weight formula, every fraction
+$(B)/test_chroma: test_chroma.c $(FF)/libavcodec/h264chroma.c $(FF)/libavcodec/h264chroma_template.c
+	@mkdir -p $(B)
+	cc $(HOSTFL) -I$(OVL)/ffconfig/host -I$(FF) -DHAVE_AV_CONFIG_H $(FFDEF) -w -o $@ test_chroma.c
+
+all: $(B)/test_chroma $(B)/test_host $(addsuffix /test_ovl,$(addprefix $(B)/,$(NAMES)))
 
 test: all
+	$(B)/test_chroma
 	python3 run.py $(B)
 
 clean:
