@@ -153,12 +153,12 @@ $(BIN)/econtact.prg: $(BIN)/econtact.acc
 # with speed.py
 
 , := ,
-LPAD    := nf:18:0:110 crash:24 charset:192:212 conn:166:248 ovl:208 bidi:0:252 futil:234 xml:0:252 \
+LPAD    := nf:18:0:110 crash:252 util:0:44 charset:192:212 conn:166:248 ovl:208 bidi:0:252 futil:234 xml:0:252 \
            http:104:100:196 photo:12:246 tos:210:230 sting:140:0:252:250 pic_ovl:84 bigbuf:0:0:252 \
            main:62 popup:136:238 panebar:226 dsp_ovl:0:0:248 sidebar:0:0:0:252 card:138:236 \
            field:236:0:4 accmem:96:252 av:182 aboutbox:218:0:0:2 dd:0:232 busy:236 text:0:252:0:254 \
            offdraw:250:248 click:0:0:246 pic:28 progbar:46:248 version:0:0:255 png:160 \
-           gem_emu:0:0:12:228:62
+           gem_emu:0:0:12:228:96
 ifeq ($(PADS),no)
 LPAD    :=
 endif
@@ -238,6 +238,10 @@ $(OBJDIR)/%.o: common/ui/%.c $(HDRS) | $(OBJDIR)
 # never calls (dlg_later's slices, the kept press, dlg_keys, dlg_badge: DLG_NO_LATER,
 # AERA-Atari 8f542df), 556 bytes a 1 MB ST's contacts needed; DLG_CLICK (the guidelines 5.8,
 # decided 12 Nov 2026): its dlg_do asks the AES for one click, a press coming at once
+# crash.c's code-against-file check (2.23's sync) is left out of the one build for
+# ECONTACT.ACC and .PRG: the accessory's room beside a program on ST-2 (acc_room.py)
+# was 1,486 bytes under its budget with it; the report is otherwise as it was
+$(OBJDIR)/crash.o: CFLAGS += -DCRASH_NO_CODECHECK
 $(OBJDIR)/dialog.o: CFLAGS += -DDLG_NO_LATER -DDLG_CLICK
 # common's pictures (pic.c): its palette and dither draw the photos (ui/draw.c;
 # decided 8 Nov 2026), no PNG or GIF decoder (the link keeps only what is called)
