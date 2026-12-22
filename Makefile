@@ -153,7 +153,7 @@ $(BIN)/econtact.prg: $(BIN)/econtact.acc
 # with speed.py
 
 , := ,
-LPAD    := nf:18:0:110 crash:252 util:0:44 charset:192:212 conn:166:248 ovl:208 bidi:0:252 futil:234 xml:0:252 \
+LPAD    := nf:18:0:110 crash:252 util:0:44 charset:192:212 conn:84:248 ovl:208 bidi:0:252 futil:234 xml:0:252 \
            http:104:100:196 photo:12:246 tos:210:230 sting:140:0:252:250 pic_ovl:84 bigbuf:0:0:252 \
            main:62 popup:136:238 panebar:226 dsp_ovl:0:0:248 sidebar:0:0:0:252 card:138:236 \
            field:236:0:4 accmem:96:252 av:182 aboutbox:218:0:0:2 dd:0:232 busy:236 text:0:252:0:254 \
