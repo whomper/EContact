@@ -12,12 +12,12 @@ under a search field, the chosen person's card on the right.
   bold, the chosen one in a blue bar, as on the Mac. **Settings** sorts by first name or shows
   "Last, First". **Several at once**: Shift+click, Control+click and ^A choose several, to delete
   them, put them in a group or take them out, write to them all, copy or export them in one go.
-- **The card**: the contact's photo in a circle (or the initials in grey when there is none), the
-  name, the job and company, then every phone, email, web page and address with its label in grey
+- **The card**: the contact's photo in a circle (or the initials in gray when there is none), the
+  name, the job and company, then every phone, email, web page and address with its label in gray
   ("mobile", "iPhone", "home", "work", "home fax", or your own), the birthday and the note. Click a
   value to copy it, or to write to an address in EMail; the **mail** button does the same.
 - **Photos**: the JPEG in the card (as the Mac and iPhone write it) or behind a link (as iCloud often
-  gives it), cropped as you cropped it on the iPhone, dithered to the screen's own colours on a Falcon
+  gives it), cropped as you cropped it on the iPhone, dithered to the screen's own colors on a Falcon
   or TT and to black and white on an ST. Syncing leaves them on the server: a photo is fetched when
   its card is opened, or all of them at once with **Sync contact photos...** (a progress bar, the time
   left, Cancel, and it goes on where it stopped; not in the accessory with under 1.5 MB free at start, a
@@ -105,7 +105,7 @@ megabyte without them. So:
 
 A photo is decoded with ChaN's TJpgDec ([third_party/tjpgd](../third_party/tjpgd)) at 1/2, 1/4 or 1/8
 of its size (1/8 needs no IDCT, which is what makes it quick on a 68000), cropped to a square and
-averaged into a 64x64 colour picture. The JPEGs TJpgDec won't take (progressive ones, the "extended"
+averaged into a 64x64 color picture. The JPEGs TJpgDec won't take (progressive ones, the "extended"
 SOF1, 4:4:0 sampling, unusual table layouts, CMYK) are read by `src/jpegdc.c` from each 8x8 block's
 average alone: a progressive JPEG's first scan has them all, so the rest of the file isn't read. PNG
 and HEIC aren't shown; the reason for each photo that isn't is in the status line, the closing alert

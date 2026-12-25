@@ -24,7 +24,7 @@ pick:ECAL gra              ->  EContact's window chooses (people, or a group's
                                members with an address; "gra" fills its search):
                                pick:
                                grace@example.net<tab>Grace Baker
-                               (a bare pick: when cancelled, closed or quit)
+                               (a bare pick: when canceled, closed or quit)
 changed:                   <-  to the askers, when the names or addresses changed,
                                and when the accessory has read its books
 ```

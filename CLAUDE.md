@@ -109,13 +109,13 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
      a row it can't run named with why: the reference configuration, `Falcon-4:16` and `ST:mono` (TOS 1.04; the
      three speed pairs), `TT:ttmed`, MiNT + XaAES on a 32-bit screen (decided 8 Dec 2026, AERA-Atari 5ee1613b: common/tests/aranym/run.py,
      ARAnyM's 68040 with EmuTOS 1.4, FreeMiNT 1.17.0, XaAES and fVDI at 800x600x32, the row's one EmuTOS; also `--depth 16`
-     and `--depth 24`, EContact drawing past 8 planes; in 256 colours the photo's pens 192-254 looked at; the TT stays in
+     and `--depth 24`, EContact drawing past 8 planes; in 256 colors the photo's pens 192-254 looked at; the TT stays in
      row 4, common/tests/xaaes for EContact's own MiNT rigs), and the accessory's first and
      second boot on `ST-2` (acc_room.py included); one boot with NatFeats off folded into one of them. The other
      rows run only when the change touches what they test, the report naming the trigger: the FireBee stand-in
      when the ColdFire build changes; the network paths when network code, the gateway or TLS.OVL changes;
      `ST:med`, `ST:low`, `STE` and `ST-1` when drawing on a 68000, memory or the start changes; `Falcon:65536`,
-     `TT:ttlow` and TT with NVDI when drawing, colours or the palette change; the 68060 and ext2 when 68030 code,
+     `TT:ttlow` and TT with NVDI when drawing, colors or the palette change; the 68060 and ext2 when 68030 code,
      the overlays, file names or file access change. Where in doubt, the row runs;
      How deep (decided 30 Nov 2026; AERA-Atari 2bbd3ef, TEST-MATRIX.md "How deep each rig runs"): one boot per
      rig per configuration, a second only to confirm a failure; one interleaved speed pair per speed row (more
@@ -166,7 +166,7 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
     becomes a case made from scratch; a decision is written as "decided <date>" and what it is)
   - photos that still carry EXIF/GPS data
 - **README:** a front page of about 600 words (the guidelines 1.4, decided 9 Nov 2026), the rest in docs/ (SETUP.md, DETAILS.md, DEVELOPMENT.md); keep the section order from the template (Highlights, Getting started, How it reaches the
-  servers, Building, Source, Tests, Licence, family footer). Use British English.
+  servers, Building, Source, Tests, License, family footer). Use US English (guidelines 1.8).
 
 ## Talking with the owner
 
@@ -284,7 +284,7 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
   it default to `ST-2:mono` (the accessories need 2 MB) or the Falcon, and speed.py times it on the
   Falcon or TT only.
   `tests/hatari/docs_shots.py WORK` takes the screenshots in docs/ (on
-  Falcon:256, every app picture in 256 colours: decided 28 Oct 2026; and
+  Falcon:256, every app picture in 256 colors: decided 28 Oct 2026; and
   st-mono.png on ST:mono); email-complete.png and ecal-invitees.png
   need the real EMail and ECal and are the hub's (its family run). The
   rigs' stand-ins (fakeguide for ST-Guide, ASKER.PRG for EMail,
@@ -393,7 +393,7 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
   headings, the card's name, flat dialogs) is drawn plain and ORed onto
   itself a pixel to the right under TOS's own VDI (common's text_fx:
   what its bold is, in the system font; a third of the time), the VDI's bold
-  elsewhere (NVDI, EdDI, another font, inverse, a grey ground). The
+  elsewhere (NVDI, EdDI, another font, inverse, a gray ground). The
   screen must stay the same: compare screenshots of the old and new
   builds on ST:mono, ST:med, Falcon:16 and EmuTOS. The
   list's bar is the
@@ -432,8 +432,8 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
   them (press_button, common's press_track; C7), a tick the family's bitmap
   (tick_image, D23), and a pop-up opens with its ticked choice over its
   button (common's popup_over, D27; field_popup). Where the AES draws 3D (the guidelines 5.6;
-  dlg_look3d: no setting since 27 Oct 2026), in 16 colours or more,
-  they take the AES's look: the ground its grey (pen 8), pop-ups raised
+  dlg_look3d: no setting since 27 Oct 2026), in 16 colors or more,
+  they take the AES's look: the ground its gray (pen 8), pop-ups raised
   (one black line), fields, ticks, lists and the progress bar white,
   the chosen section a black bar; anything cleared is cleared with the
   ground (bg), never white. Elsewhere they are flat, as before. Where the AES runs
@@ -511,13 +511,13 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
   machines; not -fno-expensive-optimizations, which GCC 13.3 miscompiles
   with), and `-fdump-tree-bswap-details` must leave no "load in target
   endianness". Nor a word or long at an odd stack offset (GCC fills an
-  initialised char array on the stack with long moves wherever it lies:
+  initialized char array on the stack with long moves wherever it lies:
   common's accmem, 27 Oct 2026): `make test` runs common/tools/oddaccess.py
   over the 68000 ELFs; such an array gets `__attribute__((aligned(4)))`
   or is filled by strcpy. GCC notes each file's disabled pass on stderr: not a warning. 32-bit `*` and `/` are software routines there: keep them out of
   per-pixel loops (photo.c, draw.c's draw_photo). draw_photo finds a
-  colour's nearest pen the first time a photo has it (ph_pen: the whole
-  table took 18 s in 256 colours) and, with more than 16 pens, draws each
+  color's nearest pen the first time a photo has it (ph_pen: the whole
+  table took 18 s in 256 colors) and, with more than 16 pens, draws each
   pen from its own list of pixels rather than scanning the photo once a
   pen; black and white (ST high and medium) is dithered in a loop of its
   own, one channel (the three-channel loop took an ST 720 ms a photo,
@@ -528,15 +528,15 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
   once (card_held_event); the photo is asked for again (`tests/hatari/photo_click.py`). A change there must
   leave the photos as they were,
   pixel for pixel (compare screenshots of the old and new builds on
-  ST:mono, ST:med and Falcon:16). In 256 colours, with the window on top,
-  the photo shown takes its own 63 colours in pens 192-254 (the guidelines
+  ST:mono, ST:med and Falcon:16). In 256 colors, with the window on top,
+  the photo shown takes its own 63 colors in pens 192-254 (the guidelines
   5.2, decided 22 Nov 2026: PIC.OVL 1.5's quant as a job, some 25 ms a
   turn, and its pens, draw.c dither; the take, the palette read again and
   the dither each a turn of their own, a take or give making the photo
   again a slice a turn, card_photo_again: 140 ms at the most on a stock
   Falcon, as 2.15's photo),
   on the screen's workstation (scr_vdi: vdi_h is the off-screen bitmap's
-  while the window is drawn there, and NVDI keeps a bitmap's colours
+  while the window is drawn there, and NVDI keeps a bitmap's colors
   apart); they go back on WM_UNTOPPED, the window's close, the quit,
   AC_CLOSE and crash_quit, and, TOS 4's AES sending no WM_UNTOPPED or
   WM_ONTOP, win_pens_check looks at WF_TOP once a second while they are

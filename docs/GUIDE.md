@@ -59,7 +59,7 @@ C:\ECONTACT\              EContact's folder (any folder will do):
     CACHE\                a copy of every address book: BOOKnnnn.DAT the cards,
                           .PHO their photos, .IDX the contacts ready to read
     CACHE\PHOTOS.PAK      the photos, made small for the screen, in one file
-    CACHE\NEAR.DAT        each colour's nearest pen, kept for the next start
+    CACHE\NEAR.DAT        each color's nearest pen, kept for the next start
     ECONTACT.FNT          which GDOS fonts are fixed-width (made by Font...)
     TLS.OVL               a Direct connection: the TLS, loaded when it is used (copy it here;
                           the FireBee package has its own, built for the ColdFire)
@@ -318,9 +318,9 @@ When someone's photo changes on another device, EContact sees it after the
 next refresh and decodes the new one; a photo taken off a card goes, and
 so do the pictures of deleted contacts.
 
-On a Falcon or TT in 16 colours the photo is dithered to the screen's
-colours; on an ST it is black and white. In 256 colours, while
-EContact's window is in front, the photo shown takes 63 colours of its
+On a Falcon or TT in 16 colors the photo is dithered to the screen's
+colors; on an ST it is black and white. In 256 colors, while
+EContact's window is in front, the photo shown takes 63 colors of its
 own (the screen's pens 192 to 254), so it looks as it should; they go
 back to the other programs when the window goes behind another, closes
 or EContact quits. Settings > General >

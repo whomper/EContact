@@ -9,7 +9,7 @@ or any CardDAV server, faces and all, on every Atari from a 1 MB ST to a Falcon,
 
 - **Your contacts, both ways:** add someone on the ST and they are on your phone and computer at their next sync,
   with iCloud, Fastmail, Nextcloud, Radicale or any CardDAV server; Google's as a vCard import.
-- **Faces on the cards:** their photos, JPEG or PNG, in full colour on a Falcon, still recognisable in black and
+- **Faces on the cards:** their photos, JPEG or PNG, in full color on a Falcon, still recognizable in black and
   white on an ST.
 - **The address book of [EMail](https://github.com/whomper/EMail) and [ECal](https://github.com/whomper/ECal):**
   type a few letters of a name to address a message or invite someone, even when EContact isn't loaded.
@@ -20,7 +20,7 @@ or any CardDAV server, faces and all, on every Atari from a 1 MB ST to a Falcon,
 - **Fast on a stock 8 MHz ST:** 600 contacts, a search that answers as you type, never a pause you notice.
 - **Hebrew too:** names and notes right to left, the Israeli keyboard on F10.
 
-![EContact on a Falcon: the groups on the left, the people sorted by last name, and Maya Carter's card with her colour photo, phones, emails and address](docs/window.png)
+![EContact on a Falcon: the groups on the left, the people sorted by last name, and Maya Carter's card with her color photo, phones, emails and address](docs/window.png)
 
 ## Getting started
 
@@ -81,11 +81,11 @@ EContact is tested on a real Falcon and in daily use there, and on the family's 
 FireBee and 68060, and MiNT on a graphics card. `make test` runs the core's tests; the rest (CardDAV, fuzzing, the
 emulated machines' rigs, the address books they open) is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#tests).
 
-## Licence
+## License
 
 GPL, version 2 or later: see [COPYING](COPYING). Copyright (C) 2026 AERA | Erez Yaary. It includes
 [BearSSL](common/third_party/bearssl) (MIT), ChaN's [TJpgDec](third_party/tjpgd) and Mozilla's root
-certificates (MPL 2.0), under their own licences.
+certificates (MPL 2.0), under their own licenses.
 
 ---
 

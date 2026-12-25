@@ -16,18 +16,18 @@ machine (the FireBee's on an ST, TT or Falcon, the standard one on a FireBee).
 | `ECONTACT.PRG` | the same as `ECONTACT.ACC`, to start from the desktop, with a menu bar |
 | `TLS.OVL` | the Direct connection (TLS on a TT or Falcon, RSA and curves on the DSP), loaded only when used; an ST leaves it on the disk |
 | `CACERT.PEM`, `ROOTS.DAT` | the root certificates for a Direct connection |
-| `PIC.OVL` | a photo's colours worked out on a Falcon's DSP (the AERA family's file, as `TLS.OVL`), loaded on a TT or Falcon; without it the same photos, drawn slower |
+| `PIC.OVL` | a photo's colors worked out on a Falcon's DSP (the AERA family's file, as `TLS.OVL`), loaded on a TT or Falcon; without it the same photos, drawn slower |
 | `ECONTACT.HYP` | the user guide for ST-Guide or EHypView: in EContact's folder, the Help key opens it |
 | `ECONTACT.REF` | its pages' names, for ST-Guide's index (`ALL.REF`): goes with the .HYP |
-| `ECONTACT.RSC`, `ECONTNV.RSC`, `ECONTACT.DEF`, `ECONTACT.ICN`, `ECONTMSK.ICN` | the desktop icon (in the zip's `icons/` folder): `ECONTACT.RSC` (black and white for TOS 1 and 2; 256 colours, 16 and black and white for the colour desktops), `ECONTNV.RSC` (the same, its 256 colours on NVDI's own palette), `ECONTACT.DEF` (its names, for resource editors), `ECONTACT.ICN` and its mask `ECONTMSK.ICN` |
+| `ECONTACT.RSC`, `ECONTNV.RSC`, `ECONTACT.DEF`, `ECONTACT.ICN`, `ECONTMSK.ICN` | the desktop icon (in the zip's `icons/` folder): `ECONTACT.RSC` (black and white for TOS 1 and 2; 256 colors, 16 and black and white for the color desktops), `ECONTNV.RSC` (the same, its 256 colors on NVDI's own palette), `ECONTACT.DEF` (its names, for resource editors), `ECONTACT.ICN` and its mask `ECONTMSK.ICN` |
 
 **The desktop icon.** Copy the icons from `ECONTACT.RSC` into your desktop's icon file
 (`DESKICON.RSC`, `DESKCICN.RSC`) with a resource editor; `ECONTACT.DEF` gives them their names there.
 Take `ECONTACT.RSC` under TOS, EmuTOS, or NVDI with COLORVDI (TOS's palette loaded); under NVDI with
-its own palette take `ECONTNV.RSC`, whose 256-colour image is drawn on NVDI's colours.
+its own palette take `ECONTNV.RSC`, whose 256-color image is drawn on NVDI's colors.
 For EmuTOS, `tools/icon/add_to_emuicon.py emuicon.rsc EMUICON.RSC` writes a copy of EmuTOS's icon
 file with EContact's added (it says which number), for the root of the boot drive; then
-**Options > Install icon**. The icon is the family's (an address card, in 256 colours, TOS's 16
+**Options > Install icon**. The icon is the family's (an address card, in 256 colors, TOS's 16
 and black and white): `make icons` makes the files from AERA-Atari's drawing,
 `common/icons/ECONTACT.txt`, with `common/tools/appicon.py`.
 

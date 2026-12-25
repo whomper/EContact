@@ -160,12 +160,12 @@ The Hatari rigs run under Xvfb, with xdotool for the mouse, on the family's test
 4 MB), `ST-1` (1 MB), `TT` and `Falcon` (with an accelerator: 32 MHz, 14 MB ST RAM, 128 MB TT
 RAM), with a screen after a colon (`ST:mono`, `Falcon:256`). The accessory isn't run on a 4 MB
 machine (`ST`, `Falcon-4`: decided 4 Nov 2026), which stay the program's: so MACHINE is the 1 MB ST
-(`ST-1:mono`) by default for the rigs that load it, the Falcon in 16 colours for `twin_test.py`, in
+(`ST-1:mono`) by default for the rigs that load it, the Falcon in 16 colors for `twin_test.py`, in
 256 for the screenshots, and `quiet_start.py` runs on `ST-1` and `Falcon`. machines.py gives each Hatari its arguments and its own
 settings, and the TOS: EmuTOS 1.4, fetched and checked once, or real TOS images when
 `~/.aera/tos` has them. `quiet_sync.py`, `stop_test.py` and `falcon_tls.py` reach the network
 through its FAKESTNG and serial bridge (common/tools/fakesting). MACHINE is the Falcon in 16
-colours for `falcon_tls.py` too.
+colors for `falcon_tls.py` too.
 
 The showcase pictures (the README's window.png, and edit.png and st-mono.png in DETAILS.md; the guidelines 1.5) and
 the guide's are taken by `tests/hatari/docs_shots.py WORK --update`, on the reference configuration (Falcon-4:256
@@ -173,7 +173,7 @@ under NVDI, 640x480, a palette PNG, no pointer) and ST:mono. Everything in them 
 addresses and notes of `tests/hatari/sample.vcf` are made up, and their portraits are drawn by
 `tests/hatari/add_sample_photos.py`.
 
-## Licence
+## License
 
 EContact is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free
@@ -184,9 +184,9 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [COPYING](../COPYING).
 
 Copyright (C) 2026 AERA | Erez Yaary.
 
-It includes, under their own licences (compatible with the GPL):
+It includes, under their own licenses (compatible with the GPL):
 
-- [BearSSL](../common/third_party/bearssl) by Thomas Pornin: MIT licence
+- [BearSSL](../common/third_party/bearssl) by Thomas Pornin: MIT license
   ([LICENSE.txt](../common/third_party/bearssl/LICENSE.txt))
 - [TJpgDec](../third_party/tjpgd) by ChaN: free use, the notice kept (at the
   top of [tjpgd.c](../third_party/tjpgd/tjpgd.c))
