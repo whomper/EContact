@@ -386,8 +386,8 @@ A click (or ↑, ↓) chooses one again.
 ![The contact menu](context-menu.png)
 
 - **New group**: the menu > New group (^G), or right-click an address book.
-- **Add to group...**: right-click a contact; the list ticks the groups it
-  is in, and choosing a ticked one takes it out. A new contact made while
+- **Add to group...**: right-click a contact; the list checks the groups it
+  is in, and choosing a checked one takes it out. A new contact made while
   a group is shown goes into that group.
 - **Remove from (group)**: right-click a contact while the group is shown.
 - Right-click a group to **Send email to group** (everyone in it, in
@@ -450,7 +450,7 @@ the accessory. The Options menu also has **Add account...**, **Font...**,
 **Work offline** (no connections at all: everything shown comes from the
 copy on disk; a server's address book can't be changed until you're
 online again), **Direct connection** (the same as in Settings > Gateway)
-and **Write a log**, each ticked while it is on; Help has **EContact
+and **Write a log**, each checked while it is on; Help has **EContact
 help** (the Help key) and **Keys...**, and the EContact menu **About
 EContact...**. The accessory's menu (the button at the top right) has
 the same commands.
@@ -497,7 +497,7 @@ from CONTACTS.TXT, which EContact writes in its folder whenever the
 contacts change (handy on a 1 MB ST, with ECONTACT.PRG run now and then).
 When EMail or ECal asks you to choose, EContact's window opens with
 **Cancel** and **Choose** in place of Refresh and the menu: click people
-to tick them (a double click chooses at once), or choose a group on the
+to check them (a double click chooses at once), or choose a group on the
 left, then **Choose** (Return); **Cancel** (or Undo; Esc only empties the
 search field), closing the window or quitting chooses no one. In EMail 1.35 and ECal 2.8 or later:
 

@@ -8,7 +8,7 @@
 ECONTACT.PRG with the sample book; ^, opens Settings on General, its page list in the focus (no text field there):
 - Down, Down: Refresh, Gateway, each shown (no Advanced page, no heading: decided 3 Dec 2026) (a screenshot of every page, for comparing with common's
   settings.c); Settings said "SETTINGS crowded=0" (dlg_crowded: nothing in the row of air over Cancel and OK);
-- Up, Up: General; Down: Refresh; Tab: Refresh all's radio group, its ring; Right: 15 min; Tab: the tick; Space: it
+- Up, Up: General; Down: Refresh; Tab: Refresh all's radio group, its ring; Right: 15 min; Tab: the check box; Space: it
   turns; Esc: nothing kept, ECONTACT.INF as it was;
 - again: Down to Refresh, Tab, Right, Return (OK): REFRESH=15 in ECONTACT.INF;
 - Gateway's port 0 and OK: refused with an alert, the dialog open (D30); Return, Esc: nothing kept;

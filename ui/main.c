@@ -382,7 +382,7 @@ int falcon_mode_set(int on)
 			if (is_acc && !strncmp(err, "No memory", 9)) {
 				ovl_wanted = 1;
 				mem_note();
-				alert(1, "[3][%s. EContact takes more memory the next time the Atari starts: tick Direct connection again then.][ OK ]", err);
+				alert(1, "[3][%s. EContact takes more memory the next time the Atari starts: check Direct connection again then.][ OK ]", err);
 			} else {
 				alert(1, "[3][%s.][ OK ]", err);
 			}
@@ -427,7 +427,7 @@ static void updated_status(void)
 	if (contacts_lost() > 0)
 		snprintf(what + strlen(what), sizeof(what) - strlen(what), ", %d not shown", contacts_lost());
 	if (picking)
-		snprintf(s, sizeof(s), "%s   Choose for %s: tick people or a group, then Choose", what, pick_asker);
+		snprintf(s, sizeof(s), "%s   Choose for %s: check people or a group, then Choose", what, pick_asker);
 	else if (opt.offline)
 		snprintf(s, sizeof(s), "%s   Working offline", what);
 	else if (!naccts)

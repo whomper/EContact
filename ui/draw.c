@@ -373,7 +373,7 @@ static void pens_init(void)
 		char m[120];
 		vq_color(vdi_h, grey_dark, d);
 		vq_color(vdi_h, grey_light, l);
-		snprintf(m, sizeof(m), "pens: %d colours (%d planes); grey dark %d (%d %d %d), light %d (%d %d %d)",
+		snprintf(m, sizeof(m), "pens: %d colors (%d planes); gray dark %d (%d %d %d), light %d (%d %d %d)",
 			 ncolors, planes, grey_dark, d[0], d[1], d[2], grey_light, l[0], l[1], l[2]);
 		conn_log("EContact", "--", m, (long)strlen(m));
 	}

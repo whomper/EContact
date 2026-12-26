@@ -147,6 +147,8 @@ $(BIN)/econtact.prg: $(BIN)/econtact.acc
 # 2.23: against 2.22 (common at c02e121: aboutbox.c, alert.c, charset.c, crash.c,
 # dialog.c, futil.c, net_tos.c, pic.c, pic_ovl.c, png.c, popup.c, progbar.c, sting.c,
 # text.c, tls_ovl.c, tos.c; version.c): all 1,907 outside them at 2.22's.
+# 2.26: against 2.25 (main.c's two alerts and status words, draw.c's log line: US English,
+# "check" for "tick"): all 2,494 outside them at 2.25's places (gem_emu's strings pad 96 -> 94).
 # name:code[:bss[:ro[:data[:strings]]]] bytes, worked out with
 # common/tools/profpad.py --ship (the last release's ELF) over this link's objects:
 # change them when one of these objects' code or BSS changes, measured
@@ -158,7 +160,7 @@ LPAD    := nf:18:0:110 crash:252 util:0:44 charset:192:212 conn:84:248 ovl:208 b
            main:62 popup:136:238 panebar:226 dsp_ovl:0:0:248 sidebar:0:0:0:252 card:138:236 \
            field:236:0:4 accmem:96:252 av:182 aboutbox:218:0:0:2 dd:0:232 busy:236 text:0:252:0:254 \
            offdraw:250:248 click:0:0:246 pic:28 progbar:46:248 version:0:0:255 png:160 \
-           gem_emu:0:0:12:228:96
+           gem_emu:0:0:12:228:94
 ifeq ($(PADS),no)
 LPAD    :=
 endif
